@@ -49,6 +49,14 @@ export default async function AdminDashboard() {
       <div className="admin-card">
         <h2 style={{ marginBottom: '0.8rem' }}>Tools</h2>
         <div className="admin-grid">
+          <Link href="/admin/shop-products" className="admin-grid-link">
+            <h3>Shop Products</h3>
+            <p>Add, edit, price, and stock products for the Shop page.</p>
+          </Link>
+          <Link href="/admin/shop-orders" className="admin-grid-link">
+            <h3>Shop Orders</h3>
+            <p>View checkout orders, payment status, and customer details.</p>
+          </Link>
           <Link href="/admin/media" className="admin-grid-link">
             <h3>Media Library</h3>
             <p>Upload, browse, and delete images.</p>

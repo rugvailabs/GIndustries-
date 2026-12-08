@@ -4,16 +4,18 @@ import Reveal from '@/components/Reveal';
 import ContactCta from '@/components/ContactCta';
 import FAQSection from '@/components/FAQSection';
 import EditableText from '@/components/edit/EditableText';
-import EditableImage from '@/components/edit/EditableImage';
+import ProductGrid from '@/components/shop/ProductGrid';
 import { IconClock, IconStructural, IconCube, IconLayers } from '@/components/icons';
 import { pageMetadata, SITE_NAME, SITE_URL } from '@/lib/seo';
 import { getPageContent } from '@/lib/content';
 import { PRODUCTS_DEFAULTS } from '@/content/pages/products';
+import { listActiveProducts } from '@/lib/shop/products';
+import { paiseToRupees } from '@/lib/shop/money';
 
 export const metadata = pageMetadata({
   title: 'Shop — BESS Containers & Precision Components',
   description:
-    'G Industries is building a dedicated product catalog — BESS containers, precision components, and custom enclosures, available now as custom fabrication.',
+    'Order BESS containers, precision components, and custom enclosures directly from G Industries — add to cart and check out online, or enquire for a custom build.',
   path: '/products',
   image: '/images/og/products-shop.jpg',
   imageAlt: 'Large welded steel container chassis under fabrication at the G Industries BESS manufacturing unit',
@@ -22,7 +24,10 @@ export const metadata = pageMetadata({
 const UPCOMING_ICONS = [IconStructural, IconCube, IconLayers];
 
 export default async function ProductsPage() {
-  const content = await getPageContent('products', PRODUCTS_DEFAULTS);
+  const [content, products] = await Promise.all([
+    getPageContent('products', PRODUCTS_DEFAULTS),
+    listActiveProducts(),
+  ]);
   const { hero, catalog, comingSoon, upcoming, faqs, ctaHeadingLine1, ctaHeadingLine2, ctaHeadingEm, ctaSubcopy } = content;
 
   const serviceJsonLd = {
@@ -33,14 +38,16 @@ export default async function ProductsPage() {
     provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     areaServed: 'IN',
     description:
-      'BESS containers, precision-machined components, and custom enclosures, available today as custom fabrication engagements ahead of a standard orderable catalog.',
+      'BESS containers, precision-machined components, and custom enclosures — order standard products directly, or engage G Industries for custom fabrication.',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Products in development',
-      itemListElement: upcoming.map((item, i) => ({
+      name: 'G Industries Products',
+      itemListElement: products.map((p, i) => ({
         '@type': 'Offer',
         position: i + 1,
-        itemOffered: { '@type': 'Service', name: item.title, description: item.copy, url: `${SITE_URL}${item.href}` },
+        price: paiseToRupees(p.price_paise),
+        priceCurrency: p.currency,
+        itemOffered: { '@type': 'Product', name: p.name, description: p.description, image: `${SITE_URL}${p.image_url}` },
       })),
     },
   };
@@ -67,28 +74,11 @@ export default async function ProductsPage() {
             <h2><EditableText slug="products" path="catalog.heading">{catalog.heading}</EditableText></h2>
             <p><EditableText slug="products" path="catalog.intro" multiline>{catalog.intro}</EditableText></p>
           </Reveal>
-          <div className="product-grid reveal-group">
-            {catalog.items.map((item, i) => (
-              <Reveal className="product-card" index={i} key={i}>
-                <figure>
-                  <EditableImage
-                    slug="products"
-                    path={`catalog.items.${i}.image`}
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 33vw"
-                  />
-                </figure>
-                <div className="pc-body">
-                  <div className="pc-tag"><EditableText slug="products" path={`catalog.items.${i}.tag`}>{item.tag}</EditableText></div>
-                  <h3><EditableText slug="products" path={`catalog.items.${i}.name`}>{item.name}</EditableText></h3>
-                  <p><EditableText slug="products" path={`catalog.items.${i}.description`} multiline>{item.description}</EditableText></p>
-                  <Link href="/contact#contact" className="pc-enquire">Enquire <span aria-hidden>→</span></Link>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {products.length > 0 ? (
+            <ProductGrid products={products} />
+          ) : (
+            <p>No products are listed yet — check back soon, or get in touch for a custom build.</p>
+          )}
         </div>
       </section>
 

@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { HeaderContent } from '@/content/pages/header';
 import EditableText from '@/components/edit/EditableText';
 import EditableImage from '@/components/edit/EditableImage';
+import { useCart } from '@/components/shop/CartContext';
+import { IconCart } from '@/components/icons';
 
 function ChevronIcon() {
   return (
@@ -17,6 +19,7 @@ function ChevronIcon() {
 
 export default function Header({ content }: { content: HeaderContent }) {
   const pathname = usePathname();
+  const { count } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -55,8 +58,13 @@ export default function Header({ content }: { content: HeaderContent }) {
   const isLeafActive = (href: string) => pathname === href;
   const isParentActive = (children: { href: string }[]) => children.some((c) => c.href === pathname);
 
+  // Every other page sits on a dark PageHero image, so the header can start transparent
+  // and pick up its solid background only once scrolled. Cart/checkout have no hero image
+  // behind them, so the header needs that solid background from the very top of the page.
+  const noHero = pathname === '/cart' || pathname.startsWith('/checkout');
+
   return (
-    <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' nav-open' : ''}`}>
+    <header ref={headerRef} className={`site-header${scrolled || noHero ? ' is-scrolled' : ''}${mobileOpen ? ' nav-open' : ''}`}>
       <div className="container">
         <Link href="/" className="brand">
           <EditableImage slug="global.header" path="logo" src={content.logo.src} alt={content.logo.alt} width={450} height={300} priority />
@@ -120,6 +128,10 @@ export default function Header({ content }: { content: HeaderContent }) {
         </nav>
 
         <div className="nav-cta">
+          <Link href="/cart" className="nav-cart-link" aria-label={`Cart${count > 0 ? `, ${count} item${count === 1 ? '' : 's'}` : ''}`}>
+            <span className="nav-cart-icon"><IconCart /></span>
+            {count > 0 && <span className="nav-cart-badge">{count}</span>}
+          </Link>
           <Link href={content.ctaHref} className="btn btn-outline-light desktop-only">
             <EditableText slug="global.header" path="ctaLabel">{content.ctaLabel}</EditableText>
           </Link>

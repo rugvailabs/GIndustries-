@@ -274,6 +274,16 @@ export function IconUsers() {
   );
 }
 
+export function IconCart() {
+  return (
+    <svg {...base}>
+      <circle cx="9" cy="21" r="1.4" />
+      <circle cx="18" cy="21" r="1.4" />
+      <path d="M2.5 3h2.5l2.3 12.3a2 2 0 0 0 2 1.7h8.4a2 2 0 0 0 2-1.6L21.5 7H6" />
+    </svg>
+  );
+}
+
 export function IconDocCheck() {
   return (
     <svg {...base}>

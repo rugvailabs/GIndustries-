@@ -1,0 +1,62 @@
+import { NextResponse } from 'next/server';
+import { verifyCheckoutSignature } from '@/lib/shop/razorpay';
+import { getOrderById, getOrderItems, markOrderPaid, markOrderFailed, markNotificationsSent } from '@/lib/shop/orders';
+import { decrementStock } from '@/lib/shop/products';
+import { sendOrderConfirmationEmail } from '@/lib/shop/email';
+import { sendWhatsAppMessage } from '@/lib/shop/whatsapp';
+import { formatPaise } from '@/lib/shop/money';
+
+export const runtime = 'nodejs';
+
+type VerifyPayload = {
+  orderId?: number;
+  razorpay_order_id?: string;
+  razorpay_payment_id?: string;
+  razorpay_signature?: string;
+};
+
+export async function POST(request: Request) {
+  let body: VerifyPayload;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+  }
+
+  const { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
+  if (!orderId || !razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    return NextResponse.json({ error: 'Missing payment verification fields.' }, { status: 400 });
+  }
+
+  const order = await getOrderById(Number(orderId));
+  if (!order || order.razorpay_order_id !== razorpay_order_id) {
+    return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
+  }
+  if (order.status === 'paid') {
+    return NextResponse.json({ ok: true, orderNumber: order.order_number });
+  }
+
+  const valid = verifyCheckoutSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature);
+  if (!valid) {
+    await markOrderFailed(order.id);
+    return NextResponse.json({ error: 'Payment verification failed.' }, { status: 400 });
+  }
+
+  await markOrderPaid(order.id, razorpay_payment_id, razorpay_signature);
+  const items = await getOrderItems(order.id);
+  for (const item of items) {
+    if (item.product_id) await decrementStock(item.product_id, item.quantity);
+  }
+
+  const paidOrder = { ...order, status: 'paid' as const };
+  const [emailOk, whatsappOk] = await Promise.all([
+    sendOrderConfirmationEmail(paidOrder, items),
+    sendWhatsAppMessage(
+      order.phone,
+      `Hi ${order.customer_name}, your G Industries order ${order.order_number} is confirmed. Total: ${formatPaise(order.total_paise, order.currency)}. We'll be in touch with shipping details.`,
+    ),
+  ]);
+  await markNotificationsSent(order.id, { email: emailOk, whatsapp: whatsappOk });
+
+  return NextResponse.json({ ok: true, orderNumber: order.order_number });
+}

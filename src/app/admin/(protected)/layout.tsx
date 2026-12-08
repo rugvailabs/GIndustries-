@@ -21,6 +21,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="brand">G Industries Admin</div>
         <nav className="admin-nav">
           <Link href="/admin">Dashboard</Link>
+          <Link href="/admin/shop-products">Shop Products</Link>
+          <Link href="/admin/shop-orders">Shop Orders</Link>
           <Link href="/admin/media">Media Library</Link>
           <Link href="/admin/users">Admin Users</Link>
           <Link href="/" className="admin-nav-view-site">View &amp; Edit Site</Link>

@@ -1,0 +1,117 @@
+import Link from 'next/link';
+import { listAllProducts } from '@/lib/shop/products';
+import { listMedia } from '@/lib/media';
+import { formatPaise } from '@/lib/shop/money';
+import { addProduct, toggleProductActive, removeProduct } from './actions';
+
+export default async function ShopProductsPage() {
+  const [products, media] = await Promise.all([listAllProducts(), listMedia()]);
+
+  return (
+    <div>
+      <h1>Shop Products</h1>
+      <p className="lede">Products added here appear on the public Shop page with Add to Cart and checkout.</p>
+
+      <div className="admin-card">
+        <h2 style={{ marginBottom: '0.8rem' }}>Add product</h2>
+        <form action={addProduct}>
+          <div className="admin-field">
+            <label htmlFor="name">Name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="tag">Category tag</label>
+            <input id="tag" name="tag" type="text" placeholder="e.g. BESS Container" />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="description">Description</label>
+            <textarea id="description" name="description" />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="price">Price (₹)</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" required />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="stock">Stock (leave blank for unlimited)</label>
+            <input id="stock" name="stock" type="number" min="0" step="1" />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="sort_order">Sort order (lower shows first)</label>
+            <input id="sort_order" name="sort_order" type="number" step="1" defaultValue={0} />
+          </div>
+          <div className="admin-field">
+            <label htmlFor="image_file">Upload image</label>
+            <input id="image_file" name="image_file" type="file" accept="image/*" />
+            <span className="hint">Or pick an existing media library image below instead.</span>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="image_select">Existing media</label>
+            <select id="image_select" name="image_select" defaultValue="">
+              <option value="">— none —</option>
+              {media.map((m) => (
+                <option key={m.id} value={m.url}>{m.filename}</option>
+              ))}
+            </select>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="image_alt">Image alt text</label>
+            <input id="image_alt" name="image_alt" type="text" />
+          </div>
+          <button type="submit" className="admin-btn admin-btn-primary">Add product</button>
+        </form>
+      </div>
+
+      <div className="admin-card">
+        <h2 style={{ marginBottom: '0.8rem' }}>All products ({products.length})</h2>
+        {products.length === 0 ? (
+          <p>No products yet — add one above.</p>
+        ) : (
+          <div className="admin-table-scroll">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {products.map((p) => (
+                  <tr key={p.id}>
+                    <td>
+                      {p.image_url && (
+                        // eslint-disable-next-line @next/next/no-img-element -- plain admin thumbnail, not a layout-managed image
+                        <img src={p.image_url} alt={p.image_alt} style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4 }} />
+                      )}
+                    </td>
+                    <td>{p.name}</td>
+                    <td>{formatPaise(p.price_paise, p.currency)}</td>
+                    <td>{p.stock === null ? 'Unlimited' : p.stock}</td>
+                    <td>{p.active ? 'Active' : 'Hidden'}</td>
+                    <td>
+                      <div className="admin-list-actions">
+                        <Link href={`/admin/shop-products/${p.id}`} className="admin-btn admin-btn-sm">Edit</Link>
+                        <form action={toggleProductActive}>
+                          <input type="hidden" name="id" value={p.id} />
+                          <input type="hidden" name="nextActive" value={(!p.active).toString()} />
+                          <button type="submit" className="admin-btn admin-btn-sm">{p.active ? 'Hide' : 'Show'}</button>
+                        </form>
+                        <form action={removeProduct}>
+                          <input type="hidden" name="id" value={p.id} />
+                          <button type="submit" className="admin-btn admin-btn-sm admin-btn-danger">Delete</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
