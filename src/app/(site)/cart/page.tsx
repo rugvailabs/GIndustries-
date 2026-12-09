@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCart } from '@/components/shop/CartContext';
+import { useCart, cartLineKey } from '@/components/shop/CartContext';
 import { formatPaise } from '@/lib/shop/money';
 
 export default function CartPage() {
@@ -25,28 +25,46 @@ export default function CartPage() {
           <div className="cart-layout">
             <div className="cart-items">
               {items.map((item) => (
-                <div key={item.productId} className="cart-row">
+                <div key={cartLineKey(item)} className="cart-row">
                   <div className="cart-row-image">
                     <Image src={item.imageUrl} alt={item.name} fill sizes="96px" />
                   </div>
                   <div className="cart-row-body">
                     <h3>{item.name}</h3>
+                    {item.selectedOptions && Object.keys(item.selectedOptions).length > 0 && (
+                      <div className="cart-row-options">
+                        {Object.entries(item.selectedOptions).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+                      </div>
+                    )}
                     <div className="cart-row-price">{formatPaise(item.pricePaise, item.currency)} each</div>
                   </div>
                   <div className="cart-row-qty">
-                    <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(item.productId, item.quantity - 1)}>−</button>
+                    <button
+                      type="button"
+                      aria-label="Decrease quantity"
+                      onClick={() => setQuantity(item.productId, item.selectedOptions, item.quantity - 1)}
+                    >
+                      −
+                    </button>
                     <span>{item.quantity}</span>
                     <button
                       type="button"
                       aria-label="Increase quantity"
-                      onClick={() => setQuantity(item.productId, item.quantity + 1)}
+                      onClick={() => setQuantity(item.productId, item.selectedOptions, item.quantity + 1)}
                       disabled={item.stock !== null && item.quantity >= item.stock}
                     >
                       +
                     </button>
                   </div>
                   <div className="cart-row-total">{formatPaise(item.pricePaise * item.quantity, item.currency)}</div>
-                  <button type="button" className="cart-row-remove" onClick={() => removeItem(item.productId)} aria-label={`Remove ${item.name}`}>
+                  <button
+                    type="button"
+                    className="cart-row-remove"
+                    onClick={() => {
+                      if (window.confirm(`Remove ${item.name} from your cart?`)) removeItem(item.productId, item.selectedOptions);
+                    }}
+                    aria-label={`Remove ${item.name}`}
+                  >
                     Remove
                   </button>
                 </div>

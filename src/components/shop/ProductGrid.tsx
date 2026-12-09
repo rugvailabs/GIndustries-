@@ -21,8 +21,13 @@ export default function ProductGrid({ products }: { products: ShopProduct[] }) {
 function ProductCard({ product, index }: { product: ShopProduct; index: number }) {
   const { addItem, items } = useCart();
   const [justAdded, setJustAdded] = useState(false);
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
+    Object.fromEntries(product.options.map((o) => [o.name, o.values[0] ?? ''])),
+  );
 
-  const inCart = items.find((i) => i.productId === product.id)?.quantity ?? 0;
+  const inCart = items
+    .filter((i) => i.productId === product.id)
+    .reduce((sum, i) => sum + i.quantity, 0);
   const outOfStock = product.stock !== null && product.stock <= inCart;
 
   function handleAdd() {
@@ -35,6 +40,7 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
         pricePaise: product.price_paise,
         currency: product.currency,
         stock: product.stock,
+        selectedOptions: product.options.length > 0 ? selectedOptions : undefined,
       },
       1,
     );
@@ -52,6 +58,24 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
         <h3>{product.name}</h3>
         <p>{product.description}</p>
         <div className="pc-price">{formatPaise(product.price_paise, product.currency)}</div>
+        {product.options.length > 0 && (
+          <div className="pc-options">
+            {product.options.map((option) => (
+              <div className="pc-option" key={option.name}>
+                <label htmlFor={`option-${product.id}-${option.name}`}>{option.name}</label>
+                <select
+                  id={`option-${product.id}-${option.name}`}
+                  value={selectedOptions[option.name] ?? ''}
+                  onChange={(e) => setSelectedOptions((prev) => ({ ...prev, [option.name]: e.target.value }))}
+                >
+                  {option.values.map((value) => (
+                    <option key={value} value={value}>{value}</option>
+                  ))}
+                </select>
+              </div>
+            ))}
+          </div>
+        )}
         <div className="pc-actions">
           <button type="button" className="btn btn-gold btn-sm" onClick={handleAdd} disabled={outOfStock}>
             {outOfStock ? 'Out of stock' : justAdded ? 'Added ✓' : 'Add to Cart'}

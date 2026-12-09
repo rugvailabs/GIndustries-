@@ -19,10 +19,16 @@ export async function sendOrderConfirmationEmail(order: ShopOrder, items: ShopOr
   }
   const fromAddress = process.env.RESEND_FROM_EMAIL || 'G Industries Shop <onboarding@resend.dev>';
 
+  function describeItem(item: ShopOrderItem): string {
+    const options = Object.entries(item.selected_options ?? {});
+    const optionsSuffix = options.length > 0 ? ` (${options.map(([k, v]) => `${k}: ${v}`).join(', ')})` : '';
+    return `${escapeHtml(item.name)}${escapeHtml(optionsSuffix)} × ${item.quantity}`;
+  }
+
   const rows = items
     .map(
       (item) =>
-        `<tr><td style="padding:6px 12px 6px 0;color:#0C0404;font-family:sans-serif;font-size:14px;">${escapeHtml(item.name)} × ${item.quantity}</td><td style="padding:6px 0;color:#0C0404;font-family:sans-serif;font-size:14px;text-align:right;">${formatPaise(item.price_paise * item.quantity, order.currency)}</td></tr>`,
+        `<tr><td style="padding:6px 12px 6px 0;color:#0C0404;font-family:sans-serif;font-size:14px;">${describeItem(item)}</td><td style="padding:6px 0;color:#0C0404;font-family:sans-serif;font-size:14px;text-align:right;">${formatPaise(item.price_paise * item.quantity, order.currency)}</td></tr>`,
     )
     .join('');
 
@@ -45,7 +51,11 @@ export async function sendOrderConfirmationEmail(order: ShopOrder, items: ShopOr
     `Order confirmed — ${order.order_number}`,
     `Thanks for your order, ${order.customer_name}.`,
     '',
-    ...items.map((item) => `${item.name} x ${item.quantity} — ${formatPaise(item.price_paise * item.quantity, order.currency)}`),
+    ...items.map((item) => {
+      const options = Object.entries(item.selected_options ?? {});
+      const optionsSuffix = options.length > 0 ? ` (${options.map(([k, v]) => `${k}: ${v}`).join(', ')})` : '';
+      return `${item.name}${optionsSuffix} x ${item.quantity} — ${formatPaise(item.price_paise * item.quantity, order.currency)}`;
+    }),
     '',
     `Total: ${formatPaise(order.total_paise, order.currency)}`,
     '',

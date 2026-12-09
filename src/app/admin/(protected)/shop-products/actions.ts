@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import { uploadImage } from '@/lib/cloudinary';
-import { createProduct, updateProduct, setProductActive, deleteProduct } from '@/lib/shop/products';
+import { createProduct, updateProduct, setProductActive, deleteProduct, type ProductOption } from '@/lib/shop/products';
 import { rupeesToPaise } from '@/lib/shop/money';
 
 async function resolveImage(formData: FormData, fallbackUrl: string): Promise<string> {
@@ -16,6 +16,27 @@ async function resolveImage(formData: FormData, fallbackUrl: string): Promise<st
   const picked = String(formData.get('image_select') ?? '').trim();
   if (picked) return picked;
   return fallbackUrl;
+}
+
+function parseOptions(formData: FormData): ProductOption[] {
+  const names = formData.getAll('option_name').map((v) => String(v).trim());
+  const valuesRaw = formData.getAll('option_values').map((v) => String(v));
+  const options: ProductOption[] = [];
+  for (let i = 0; i < names.length; i++) {
+    const name = names[i];
+    if (!name) continue;
+    const values = Array.from(
+      new Set(
+        (valuesRaw[i] ?? '')
+          .split(',')
+          .map((v) => v.trim())
+          .filter(Boolean),
+      ),
+    );
+    if (values.length === 0) continue;
+    options.push({ name, values });
+  }
+  return options;
 }
 
 function parseProductFields(formData: FormData) {
@@ -38,6 +59,7 @@ function parseProductFields(formData: FormData) {
     price_paise: rupeesToPaise(priceRupees),
     stock: stockRaw === '' ? null : Math.max(0, Math.trunc(Number(stockRaw))),
     sort_order,
+    options: parseOptions(formData),
   };
 }
 

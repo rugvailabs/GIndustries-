@@ -182,7 +182,16 @@ function FieldRenderer({
                     <InlineSaveButton onSave={onSave} saving={saving} />
                     <button type="button" className="admin-btn admin-btn-sm" disabled={i === 0} onClick={() => onChange(fieldPath, moveItem(items, i, i - 1))}>↑</button>
                     <button type="button" className="admin-btn admin-btn-sm" disabled={i === items.length - 1} onClick={() => onChange(fieldPath, moveItem(items, i, i + 1))}>↓</button>
-                    <button type="button" className="admin-btn admin-btn-sm admin-btn-danger" onClick={() => onChange(fieldPath, items.filter((_, idx) => idx !== i))}>Remove</button>
+                    <button
+                      type="button"
+                      className="admin-btn admin-btn-sm admin-btn-danger"
+                      onClick={() => {
+                        if (!window.confirm(`Remove this ${f.label.replace(/s$/, '')} section? This can't be undone once you save.`)) return;
+                        onChange(fieldPath, items.filter((_, idx) => idx !== i));
+                      }}
+                    >
+                      Remove
+                    </button>
                   </div>
                 </div>
                 <FieldRenderer fields={f.itemFields} value={item} path={[...fieldPath, i]} onChange={onChange} mediaOptions={mediaOptions} onSave={onSave} saving={saving} />

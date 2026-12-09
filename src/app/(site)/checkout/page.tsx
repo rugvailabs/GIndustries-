@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Script from 'next/script';
-import { useCart } from '@/components/shop/CartContext';
+import { useCart, cartLineKey } from '@/components/shop/CartContext';
 import { formatPaise } from '@/lib/shop/money';
 
 declare global {
@@ -71,7 +71,7 @@ export default function CheckoutPage() {
             postalCode: form.postalCode,
             country: form.country,
           },
-          items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
+          items: items.map((i) => ({ productId: i.productId, quantity: i.quantity, selectedOptions: i.selectedOptions })),
         }),
       });
       const createBody = await createRes.json();
@@ -195,9 +195,16 @@ export default function CheckoutPage() {
             <aside className="cart-summary">
               <h2>Order Summary</h2>
               {items.map((item) => (
-                <div key={item.productId} className="cart-summary-row">
-                  <span>{item.name} × {item.quantity}</span>
-                  <strong>{formatPaise(item.pricePaise * item.quantity, item.currency)}</strong>
+                <div key={cartLineKey(item)} className="cart-summary-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.1rem' }}>
+                  <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between' }}>
+                    <span>{item.name} × {item.quantity}</span>
+                    <strong>{formatPaise(item.pricePaise * item.quantity, item.currency)}</strong>
+                  </div>
+                  {item.selectedOptions && Object.keys(item.selectedOptions).length > 0 && (
+                    <div className="hint" style={{ fontSize: '0.78rem' }}>
+                      {Object.entries(item.selectedOptions).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+                    </div>
+                  )}
                 </div>
               ))}
               <div className="cart-summary-row cart-summary-total">

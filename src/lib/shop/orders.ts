@@ -32,6 +32,7 @@ export type ShopOrderItem = {
   name: string;
   price_paise: number;
   quantity: number;
+  selected_options: Record<string, string>;
 };
 
 export type OrderAddress = {
@@ -46,7 +47,13 @@ export type OrderAddress = {
   country: string;
 };
 
-export type OrderLineInput = { productId: number; name: string; pricePaise: number; quantity: number };
+export type OrderLineInput = {
+  productId: number;
+  name: string;
+  pricePaise: number;
+  quantity: number;
+  selectedOptions?: Record<string, string>;
+};
 
 function generateOrderNumber(): string {
   const stamp = Date.now().toString(36).toUpperCase();
@@ -83,10 +90,10 @@ export async function createPendingOrder(address: OrderAddress, items: OrderLine
   const orderItems: ShopOrderItem[] = [];
   for (const item of items) {
     const row = await queryOne<ShopOrderItem>(
-      `INSERT INTO shop_order_items (order_id, product_id, name, price_paise, quantity)
-       VALUES ($1, $2, $3, $4, $5)
+      `INSERT INTO shop_order_items (order_id, product_id, name, price_paise, quantity, selected_options)
+       VALUES ($1, $2, $3, $4, $5, $6::jsonb)
        RETURNING *`,
-      [order.id, item.productId, item.name, item.pricePaise, item.quantity],
+      [order.id, item.productId, item.name, item.pricePaise, item.quantity, JSON.stringify(item.selectedOptions ?? {})],
     );
     if (row) orderItems.push(row);
   }

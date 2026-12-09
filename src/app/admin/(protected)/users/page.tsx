@@ -2,6 +2,7 @@ import { auth } from '@/auth';
 import { listUsers } from '@/lib/users';
 import { addUser, toggleUserActive, adminResetPassword } from './actions';
 import PasswordInput from '@/components/admin/PasswordInput';
+import ConfirmSubmitButton from '@/components/admin/ConfirmSubmitButton';
 
 export default async function AdminUsersPage() {
   const session = await auth();
@@ -52,16 +53,28 @@ export default async function AdminUsersPage() {
                   <form action={adminResetPassword} style={{ display: 'flex', gap: '0.4rem' }}>
                     <input type="hidden" name="id" value={u.id} />
                     <PasswordInput name="password" placeholder="New password" minLength={8} required />
-                    <button type="submit" className="admin-btn admin-btn-sm">Reset</button>
+                    <ConfirmSubmitButton
+                      className="admin-btn admin-btn-sm"
+                      confirmMessage={`Reset the password for ${u.email}? They'll need the new password to log in.`}
+                    >
+                      Reset
+                    </ConfirmSubmitButton>
                   </form>
                 </td>
                 <td>
                   <form action={toggleUserActive}>
                     <input type="hidden" name="id" value={u.id} />
                     <input type="hidden" name="nextActive" value={(!u.is_active).toString()} />
-                    <button type="submit" className={`admin-btn admin-btn-sm${u.is_active ? ' admin-btn-danger' : ''}`}>
+                    <ConfirmSubmitButton
+                      className={`admin-btn admin-btn-sm${u.is_active ? ' admin-btn-danger' : ''}`}
+                      confirmMessage={
+                        u.is_active
+                          ? `Deactivate ${u.email}? They won't be able to log in until reactivated.`
+                          : `Reactivate ${u.email}?`
+                      }
+                    >
                       {u.is_active ? 'Deactivate' : 'Reactivate'}
-                    </button>
+                    </ConfirmSubmitButton>
                   </form>
                 </td>
               </tr>

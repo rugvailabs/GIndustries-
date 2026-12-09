@@ -3,6 +3,8 @@ import { listAllProducts } from '@/lib/shop/products';
 import { listMedia } from '@/lib/media';
 import { formatPaise } from '@/lib/shop/money';
 import { addProduct, toggleProductActive, removeProduct } from './actions';
+import ProductOptionsEditor from '@/components/admin/ProductOptionsEditor';
+import ConfirmSubmitButton from '@/components/admin/ConfirmSubmitButton';
 
 export default async function ShopProductsPage() {
   const [products, media] = await Promise.all([listAllProducts(), listMedia()]);
@@ -57,6 +59,7 @@ export default async function ShopProductsPage() {
             <label htmlFor="image_alt">Image alt text</label>
             <input id="image_alt" name="image_alt" type="text" />
           </div>
+          <ProductOptionsEditor />
           <button type="submit" className="admin-btn admin-btn-primary">Add product</button>
         </form>
       </div>
@@ -97,11 +100,21 @@ export default async function ShopProductsPage() {
                         <form action={toggleProductActive}>
                           <input type="hidden" name="id" value={p.id} />
                           <input type="hidden" name="nextActive" value={(!p.active).toString()} />
-                          <button type="submit" className="admin-btn admin-btn-sm">{p.active ? 'Hide' : 'Show'}</button>
+                          <ConfirmSubmitButton
+                            className="admin-btn admin-btn-sm"
+                            confirmMessage={p.active ? `Hide "${p.name}" from the Shop page?` : `Show "${p.name}" on the Shop page?`}
+                          >
+                            {p.active ? 'Hide' : 'Show'}
+                          </ConfirmSubmitButton>
                         </form>
                         <form action={removeProduct}>
                           <input type="hidden" name="id" value={p.id} />
-                          <button type="submit" className="admin-btn admin-btn-sm admin-btn-danger">Delete</button>
+                          <ConfirmSubmitButton
+                            className="admin-btn admin-btn-sm admin-btn-danger"
+                            confirmMessage={`Delete "${p.name}"? This can't be undone.`}
+                          >
+                            Delete
+                          </ConfirmSubmitButton>
                         </form>
                       </div>
                     </td>

@@ -11,6 +11,7 @@ export type CartItem = {
   currency: string;
   quantity: number;
   stock: number | null;
+  selectedOptions?: Record<string, string>;
 };
 
 type CartContextValue = {
@@ -18,13 +19,23 @@ type CartContextValue = {
   count: number;
   subtotalPaise: number;
   addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void;
-  setQuantity: (productId: number, quantity: number) => void;
-  removeItem: (productId: number) => void;
+  setQuantity: (productId: number, selectedOptions: Record<string, string> | undefined, quantity: number) => void;
+  removeItem: (productId: number, selectedOptions?: Record<string, string>) => void;
   clear: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'gi-shop-cart';
+
+/** Identifies one cart line — same product with different chosen options are separate lines. */
+export function cartLineKey(item: { productId: number; selectedOptions?: Record<string, string> }): string {
+  const options = item.selectedOptions ?? {};
+  const optionsPart = Object.entries(options)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => `${k}:${v}`)
+    .join('|');
+  return `${item.productId}::${optionsPart}`;
+}
 
 export function useCart(): CartContextValue {
   const ctx = useContext(CartContext);
@@ -54,21 +65,23 @@ export default function CartProvider({ children }: { children: React.ReactNode }
 
   const addItem = useCallback((item: Omit<CartItem, 'quantity'>, quantity: number = 1) => {
     setItems((current) => {
-      const existing = current.find((i) => i.productId === item.productId);
+      const key = cartLineKey(item);
+      const existing = current.find((i) => cartLineKey(i) === key);
       const cap = item.stock === null ? Infinity : item.stock;
       if (existing) {
         const nextQty = Math.min(existing.quantity + quantity, cap);
-        return current.map((i) => (i.productId === item.productId ? { ...i, quantity: nextQty } : i));
+        return current.map((i) => (cartLineKey(i) === key ? { ...i, quantity: nextQty } : i));
       }
       return [...current, { ...item, quantity: Math.min(quantity, cap) }];
     });
   }, []);
 
-  const setQuantity = useCallback((productId: number, quantity: number) => {
+  const setQuantity = useCallback((productId: number, selectedOptions: Record<string, string> | undefined, quantity: number) => {
+    const key = cartLineKey({ productId, selectedOptions });
     setItems((current) =>
       current
         .map((i) => {
-          if (i.productId !== productId) return i;
+          if (cartLineKey(i) !== key) return i;
           const cap = i.stock === null ? Infinity : i.stock;
           return { ...i, quantity: Math.max(1, Math.min(quantity, cap)) };
         })
@@ -76,8 +89,9 @@ export default function CartProvider({ children }: { children: React.ReactNode }
     );
   }, []);
 
-  const removeItem = useCallback((productId: number) => {
-    setItems((current) => current.filter((i) => i.productId !== productId));
+  const removeItem = useCallback((productId: number, selectedOptions?: Record<string, string>) => {
+    const key = cartLineKey({ productId, selectedOptions });
+    setItems((current) => current.filter((i) => cartLineKey(i) !== key));
   }, []);
 
   const clear = useCallback(() => setItems([]), []);

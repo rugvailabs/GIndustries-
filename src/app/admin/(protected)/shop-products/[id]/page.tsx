@@ -3,6 +3,7 @@ import { getProductById } from '@/lib/shop/products';
 import { listMedia } from '@/lib/media';
 import { paiseToRupees } from '@/lib/shop/money';
 import { editProduct } from '../actions';
+import ProductOptionsEditor from '@/components/admin/ProductOptionsEditor';
 
 export default async function EditShopProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -65,6 +66,7 @@ export default async function EditShopProductPage({ params }: { params: Promise<
             <label htmlFor="image_alt">Image alt text</label>
             <input id="image_alt" name="image_alt" type="text" defaultValue={product.image_alt} />
           </div>
+          <ProductOptionsEditor initial={product.options} />
           <button type="submit" className="admin-btn admin-btn-primary">Save changes</button>
         </form>
       </div>

@@ -10,7 +10,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type CreateOrderPayload = {
   customer?: { name?: string; email?: string; phone?: string };
   address?: { line1?: string; line2?: string; city?: string; state?: string; postalCode?: string; country?: string };
-  items?: { productId?: number; quantity?: number }[];
+  items?: { productId?: number; quantity?: number; selectedOptions?: Record<string, string> }[];
 };
 
 export async function POST(request: Request) {
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
   const products = await getProductsByIds(productIds);
   const productsById = new Map(products.map((p) => [p.id, p]));
 
-  const lines: { productId: number; name: string; pricePaise: number; quantity: number }[] = [];
+  const lines: { productId: number; name: string; pricePaise: number; quantity: number; selectedOptions?: Record<string, string> }[] = [];
   for (const item of requestedItems) {
     const product = productsById.get(Number(item.productId));
     const quantity = Math.trunc(Number(item.quantity));
@@ -68,8 +68,21 @@ export async function POST(request: Request) {
     if (product.stock !== null && quantity > product.stock) {
       return NextResponse.json({ error: `Only ${product.stock} of "${product.name}" left in stock.` }, { status: 400 });
     }
+
+    const selectedOptions: Record<string, string> = {};
+    if (product.options.length > 0) {
+      const provided = item.selectedOptions ?? {};
+      for (const group of product.options) {
+        const chosen = String(provided[group.name] ?? '').trim();
+        if (!chosen || !group.values.includes(chosen)) {
+          return NextResponse.json({ error: `Please select a valid ${group.name} for "${product.name}".` }, { status: 400 });
+        }
+        selectedOptions[group.name] = chosen;
+      }
+    }
+
     // Price is always taken from the DB, never trusted from the client.
-    lines.push({ productId: product.id, name: product.name, pricePaise: product.price_paise, quantity });
+    lines.push({ productId: product.id, name: product.name, pricePaise: product.price_paise, quantity, selectedOptions });
   }
 
   const { order } = await createPendingOrder(
