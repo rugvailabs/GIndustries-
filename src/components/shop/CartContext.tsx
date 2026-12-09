@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { effectiveUnitPricePaise, type BulkDiscountTier } from '@/lib/shop/money';
 
 export type CartItem = {
   productId: number;
@@ -12,6 +13,7 @@ export type CartItem = {
   quantity: number;
   stock: number | null;
   selectedOptions?: Record<string, string>;
+  bulkDiscounts?: BulkDiscountTier[];
 };
 
 type CartContextValue = {
@@ -97,7 +99,10 @@ export default function CartProvider({ children }: { children: React.ReactNode }
   const clear = useCallback(() => setItems([]), []);
 
   const count = useMemo(() => items.reduce((sum, i) => sum + i.quantity, 0), [items]);
-  const subtotalPaise = useMemo(() => items.reduce((sum, i) => sum + i.pricePaise * i.quantity, 0), [items]);
+  const subtotalPaise = useMemo(
+    () => items.reduce((sum, i) => sum + effectiveUnitPricePaise(i.pricePaise, i.quantity, i.bulkDiscounts ?? []) * i.quantity, 0),
+    [items],
+  );
 
   const value = useMemo(
     () => ({ items, count, subtotalPaise, addItem, setQuantity, removeItem, clear }),

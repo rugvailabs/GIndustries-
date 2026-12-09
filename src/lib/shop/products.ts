@@ -1,14 +1,19 @@
 import { query, queryOne } from '@/lib/db';
+import type { BulkDiscountTier } from './money';
 
+export type { BulkDiscountTier };
 export type ProductOption = { name: string; values: string[] };
 export type ProductImage = { src: string; alt: string };
+export type ProductSpec = { label: string; value: string };
 
 export type ShopProduct = {
   id: number;
   slug: string;
   name: string;
   tag: string;
+  tagline: string;
   description: string;
+  long_description: string;
   image_url: string;
   image_alt: string;
   price_paise: number;
@@ -18,6 +23,9 @@ export type ShopProduct = {
   sort_order: number;
   options: ProductOption[];
   images: ProductImage[];
+  key_features: string[];
+  specifications: ProductSpec[];
+  bulk_discounts: BulkDiscountTier[];
   created_at: string;
   updated_at: string;
 };
@@ -47,10 +55,12 @@ function slugify(name: string): string {
     .replace(/(^-|-$)/g, '');
 }
 
-export async function createProduct(input: {
+type ProductInput = {
   name: string;
   tag: string;
+  tagline: string;
   description: string;
+  long_description: string;
   image_url: string;
   image_alt: string;
   price_paise: number;
@@ -58,7 +68,12 @@ export async function createProduct(input: {
   sort_order: number;
   options: ProductOption[];
   images: ProductImage[];
-}): Promise<ShopProduct> {
+  key_features: string[];
+  specifications: ProductSpec[];
+  bulk_discounts: BulkDiscountTier[];
+};
+
+export async function createProduct(input: ProductInput): Promise<ShopProduct> {
   const baseSlug = slugify(input.name) || 'product';
   let slug = baseSlug;
   let suffix = 1;
@@ -67,35 +82,58 @@ export async function createProduct(input: {
     slug = `${baseSlug}-${suffix}`;
   }
   const row = await queryOne<ShopProduct>(
-    `INSERT INTO shop_products (slug, name, tag, description, image_url, image_alt, price_paise, stock, sort_order, options, images)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb)
+    `INSERT INTO shop_products
+       (slug, name, tag, tagline, description, long_description, image_url, image_alt, price_paise, stock, sort_order, options, images, key_features, specifications, bulk_discounts)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb)
      RETURNING *`,
-    [slug, input.name, input.tag, input.description, input.image_url, input.image_alt, input.price_paise, input.stock, input.sort_order, JSON.stringify(input.options), JSON.stringify(input.images)],
+    [
+      slug,
+      input.name,
+      input.tag,
+      input.tagline,
+      input.description,
+      input.long_description,
+      input.image_url,
+      input.image_alt,
+      input.price_paise,
+      input.stock,
+      input.sort_order,
+      JSON.stringify(input.options),
+      JSON.stringify(input.images),
+      JSON.stringify(input.key_features),
+      JSON.stringify(input.specifications),
+      JSON.stringify(input.bulk_discounts),
+    ],
   );
   if (!row) throw new Error('Failed to create product');
   return row;
 }
 
-export async function updateProduct(
-  id: number,
-  input: {
-    name: string;
-    tag: string;
-    description: string;
-    image_url: string;
-    image_alt: string;
-    price_paise: number;
-    stock: number | null;
-    sort_order: number;
-    options: ProductOption[];
-    images: ProductImage[];
-  },
-): Promise<void> {
+export async function updateProduct(id: number, input: ProductInput): Promise<void> {
   await query(
     `UPDATE shop_products
-     SET name = $2, tag = $3, description = $4, image_url = $5, image_alt = $6, price_paise = $7, stock = $8, sort_order = $9, options = $10::jsonb, images = $11::jsonb, updated_at = now()
+     SET name = $2, tag = $3, tagline = $4, description = $5, long_description = $6, image_url = $7, image_alt = $8,
+         price_paise = $9, stock = $10, sort_order = $11, options = $12::jsonb, images = $13::jsonb,
+         key_features = $14::jsonb, specifications = $15::jsonb, bulk_discounts = $16::jsonb, updated_at = now()
      WHERE id = $1`,
-    [id, input.name, input.tag, input.description, input.image_url, input.image_alt, input.price_paise, input.stock, input.sort_order, JSON.stringify(input.options), JSON.stringify(input.images)],
+    [
+      id,
+      input.name,
+      input.tag,
+      input.tagline,
+      input.description,
+      input.long_description,
+      input.image_url,
+      input.image_alt,
+      input.price_paise,
+      input.stock,
+      input.sort_order,
+      JSON.stringify(input.options),
+      JSON.stringify(input.images),
+      JSON.stringify(input.key_features),
+      JSON.stringify(input.specifications),
+      JSON.stringify(input.bulk_discounts),
+    ],
   );
 }
 

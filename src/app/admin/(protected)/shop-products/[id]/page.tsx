@@ -5,6 +5,9 @@ import { paiseToRupees } from '@/lib/shop/money';
 import { editProduct } from '../actions';
 import ProductOptionsEditor from '@/components/admin/ProductOptionsEditor';
 import ProductGalleryEditor from '@/components/admin/ProductGalleryEditor';
+import ProductFeaturesEditor from '@/components/admin/ProductFeaturesEditor';
+import ProductSpecsEditor from '@/components/admin/ProductSpecsEditor';
+import ProductBulkDiscountsEditor from '@/components/admin/ProductBulkDiscountsEditor';
 
 export default async function EditShopProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -31,8 +34,19 @@ export default async function EditShopProductPage({ params }: { params: Promise<
             <input id="tag" name="tag" type="text" defaultValue={product.tag} />
           </div>
           <div className="admin-field">
-            <label htmlFor="description">Description</label>
+            <label htmlFor="tagline">Tagline</label>
+            <input id="tagline" name="tagline" type="text" defaultValue={product.tagline} placeholder="e.g. Lift smarter. Move easier." />
+            <span className="hint">Short punchy line shown with the product name.</span>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="description">Short description</label>
             <textarea id="description" name="description" defaultValue={product.description} />
+            <span className="hint">Shown on the product card in the Shop grid.</span>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="long_description">Full description</label>
+            <textarea id="long_description" name="long_description" rows={6} defaultValue={product.long_description} />
+            <span className="hint">Shown when a shopper opens the product for full details.</span>
           </div>
           <div className="admin-field">
             <label htmlFor="price">Price (₹)</label>
@@ -69,6 +83,9 @@ export default async function EditShopProductPage({ params }: { params: Promise<
           </div>
           <ProductGalleryEditor initial={product.images} mediaOptions={media} />
           <ProductOptionsEditor initial={product.options} />
+          <ProductFeaturesEditor initial={product.key_features} />
+          <ProductSpecsEditor initial={product.specifications} />
+          <ProductBulkDiscountsEditor initial={product.bulk_discounts} />
           <button type="submit" className="admin-btn admin-btn-primary">Save changes</button>
         </form>
       </div>

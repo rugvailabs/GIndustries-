@@ -411,6 +411,33 @@ section { position: relative; }
 .product-card .pc-option label { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
 .product-card .pc-option select { flex: 1; max-width: 60%; font-size: 0.85rem; padding: 0.25rem 0.4rem; border: 1px solid var(--line); background: var(--white); }
 .product-card .pc-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; margin-top: auto; }
+.product-card .pc-image-trigger { display: block; width: 100%; border: none; padding: 0; margin: 0; background: none; cursor: pointer; }
+.product-card .pc-name-link { border: none; background: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.product-card .pc-name-link:hover { text-decoration: underline; }
+.product-card .pc-tagline { font-size: 0.85rem; font-style: italic; color: var(--ink-soft); margin-bottom: 0.4rem; }
+.product-card .pc-bulk-hint { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--gold-dim); font-weight: 600; margin-bottom: var(--space-2); padding: 0; }
+.product-card .pc-view-details { border: none; background: none; padding: 0; margin-top: var(--space-2); font-family: var(--font-ui); font-size: 0.82rem; font-weight: 600; color: var(--navy-950); cursor: pointer; align-self: flex-start; }
+.product-card .pc-view-details span { display: inline-block; transition: transform 160ms var(--ease); }
+.product-card .pc-view-details:hover span { transform: translateX(3px); }
+
+.pd-overlay { position: fixed; inset: 0; background: rgba(12, 4, 4, 0.55); z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding: var(--space-4) var(--space-3); overflow-y: auto; }
+.pd-panel { position: relative; background: var(--white); border-radius: var(--radius-md); max-width: 960px; width: 100%; margin: auto; padding: var(--space-4); }
+.pd-close { position: absolute; top: var(--space-3); right: var(--space-3); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.pd-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+.pd-gallery .pd-main-image { position: relative; aspect-ratio: 4/3; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); margin-bottom: 0.5rem; }
+.pd-gallery .pd-main-image img { object-fit: cover; }
+.pd-info h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.pd-info .pc-price { font-size: 1.3rem; }
+.pd-long-description { font-size: 0.92rem; color: var(--ink-soft); white-space: pre-line; margin: var(--space-3) 0; }
+.pd-section { margin-top: var(--space-3); }
+.pd-section h4 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.pd-features { list-style: disc; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; color: var(--ink-soft); }
+.pd-specs { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.pd-specs th, .pd-specs td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); }
+.pd-specs th { color: var(--ink-soft); font-weight: 600; width: 40%; }
+@media (max-width: 760px) {
+  .pd-layout { grid-template-columns: 1fr; }
+}
 .btn-sm { padding: 0.6em 1.1em; font-size: 0.86rem; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
@@ -425,6 +452,7 @@ section { position: relative; }
 .cart-row-image img { object-fit: cover; }
 .cart-row-body h3 { font-size: 0.98rem; margin-bottom: 0.2rem; }
 .cart-row-options { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.15rem; }
+.cart-row-discount-badge { color: #1A7F37; font-weight: 600; }
 .cart-row-price { font-size: 0.82rem; color: var(--ink-soft); }
 .cart-row-qty { display: flex; align-items: center; gap: 0.5rem; }
 .cart-row-qty button { width: 26px; height: 26px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); font-weight: 700; }

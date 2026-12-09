@@ -5,6 +5,10 @@ import { formatPaise } from '@/lib/shop/money';
 import { addProduct, toggleProductActive, removeProduct } from './actions';
 import ProductOptionsEditor from '@/components/admin/ProductOptionsEditor';
 import ProductGalleryEditor from '@/components/admin/ProductGalleryEditor';
+import ProductFeaturesEditor from '@/components/admin/ProductFeaturesEditor';
+import ProductSpecsEditor from '@/components/admin/ProductSpecsEditor';
+import ProductBulkDiscountsEditor from '@/components/admin/ProductBulkDiscountsEditor';
+import ResettableActionForm from '@/components/admin/ResettableActionForm';
 import ConfirmSubmitButton from '@/components/admin/ConfirmSubmitButton';
 
 export default async function ShopProductsPage() {
@@ -17,7 +21,7 @@ export default async function ShopProductsPage() {
 
       <div className="admin-card">
         <h2 style={{ marginBottom: '0.8rem' }}>Add product</h2>
-        <form action={addProduct}>
+        <ResettableActionForm action={addProduct}>
           <div className="admin-field">
             <label htmlFor="name">Name</label>
             <input id="name" name="name" type="text" required />
@@ -27,8 +31,19 @@ export default async function ShopProductsPage() {
             <input id="tag" name="tag" type="text" placeholder="e.g. BESS Container" />
           </div>
           <div className="admin-field">
-            <label htmlFor="description">Description</label>
+            <label htmlFor="tagline">Tagline</label>
+            <input id="tagline" name="tagline" type="text" placeholder="e.g. Lift smarter. Move easier." />
+            <span className="hint">Short punchy line shown with the product name.</span>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="description">Short description</label>
             <textarea id="description" name="description" />
+            <span className="hint">Shown on the product card in the Shop grid.</span>
+          </div>
+          <div className="admin-field">
+            <label htmlFor="long_description">Full description</label>
+            <textarea id="long_description" name="long_description" rows={6} />
+            <span className="hint">Shown when a shopper opens the product for full details.</span>
           </div>
           <div className="admin-field">
             <label htmlFor="price">Price (₹)</label>
@@ -62,8 +77,11 @@ export default async function ShopProductsPage() {
           </div>
           <ProductGalleryEditor mediaOptions={media} />
           <ProductOptionsEditor />
+          <ProductFeaturesEditor />
+          <ProductSpecsEditor />
+          <ProductBulkDiscountsEditor />
           <button type="submit" className="admin-btn admin-btn-primary">Add product</button>
-        </form>
+        </ResettableActionForm>
       </div>
 
       <div className="admin-card">

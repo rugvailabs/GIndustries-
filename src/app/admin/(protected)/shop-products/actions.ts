@@ -3,7 +3,16 @@
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import { uploadImage } from '@/lib/cloudinary';
-import { createProduct, updateProduct, setProductActive, deleteProduct, type ProductOption, type ProductImage } from '@/lib/shop/products';
+import {
+  createProduct,
+  updateProduct,
+  setProductActive,
+  deleteProduct,
+  type ProductOption,
+  type ProductImage,
+  type ProductSpec,
+  type BulkDiscountTier,
+} from '@/lib/shop/products';
 import { rupeesToPaise } from '@/lib/shop/money';
 
 async function resolveImage(formData: FormData, fallbackUrl: string): Promise<string> {
@@ -51,10 +60,47 @@ function parseGallery(formData: FormData): ProductImage[] {
   return images;
 }
 
+function parseKeyFeatures(formData: FormData): string[] {
+  return formData
+    .getAll('key_feature')
+    .map((v) => String(v).trim())
+    .filter(Boolean);
+}
+
+function parseSpecifications(formData: FormData): ProductSpec[] {
+  const labels = formData.getAll('spec_label').map((v) => String(v).trim());
+  const values = formData.getAll('spec_value').map((v) => String(v).trim());
+  const specs: ProductSpec[] = [];
+  for (let i = 0; i < labels.length; i++) {
+    const label = labels[i];
+    if (!label) continue;
+    specs.push({ label, value: values[i] ?? '' });
+  }
+  return specs;
+}
+
+function parseBulkDiscounts(formData: FormData): BulkDiscountTier[] {
+  const minQtys = formData.getAll('discount_min_qty').map((v) => String(v).trim());
+  const maxQtys = formData.getAll('discount_max_qty').map((v) => String(v).trim());
+  const percents = formData.getAll('discount_percent').map((v) => String(v).trim());
+  const tiers: BulkDiscountTier[] = [];
+  for (let i = 0; i < minQtys.length; i++) {
+    if (!minQtys[i] && !percents[i]) continue;
+    const minQty = Math.max(1, Math.trunc(Number(minQtys[i])));
+    const percentOff = Math.min(100, Math.max(0, Number(percents[i])));
+    if (!Number.isFinite(minQty) || !Number.isFinite(percentOff)) continue;
+    const maxQty = maxQtys[i] === '' ? null : Math.trunc(Number(maxQtys[i]));
+    tiers.push({ minQty, maxQty: maxQty !== null && Number.isFinite(maxQty) ? maxQty : null, percentOff });
+  }
+  return tiers;
+}
+
 function parseProductFields(formData: FormData) {
   const name = String(formData.get('name') ?? '').trim();
   const tag = String(formData.get('tag') ?? '').trim();
+  const tagline = String(formData.get('tagline') ?? '').trim();
   const description = String(formData.get('description') ?? '').trim();
+  const long_description = String(formData.get('long_description') ?? '').trim();
   const image_alt = String(formData.get('image_alt') ?? '').trim();
   const priceRupees = Number(formData.get('price') ?? 0);
   const stockRaw = String(formData.get('stock') ?? '').trim();
@@ -66,13 +112,18 @@ function parseProductFields(formData: FormData) {
   return {
     name,
     tag,
+    tagline,
     description,
+    long_description,
     image_alt,
     price_paise: rupeesToPaise(priceRupees),
     stock: stockRaw === '' ? null : Math.max(0, Math.trunc(Number(stockRaw))),
     sort_order,
     options: parseOptions(formData),
     images: parseGallery(formData),
+    key_features: parseKeyFeatures(formData),
+    specifications: parseSpecifications(formData),
+    bulk_discounts: parseBulkDiscounts(formData),
   };
 }
 

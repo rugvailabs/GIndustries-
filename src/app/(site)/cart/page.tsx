@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart, cartLineKey } from '@/components/shop/CartContext';
-import { formatPaise } from '@/lib/shop/money';
+import { formatPaise, effectiveUnitPricePaise, applicableBulkDiscount } from '@/lib/shop/money';
 
 export default function CartPage() {
   const { items, subtotalPaise, setQuantity, removeItem } = useCart();
@@ -24,51 +24,65 @@ export default function CartPage() {
         ) : (
           <div className="cart-layout">
             <div className="cart-items">
-              {items.map((item) => (
-                <div key={cartLineKey(item)} className="cart-row">
-                  <div className="cart-row-image">
-                    <Image src={item.imageUrl} alt={item.name} fill sizes="96px" />
-                  </div>
-                  <div className="cart-row-body">
-                    <h3>{item.name}</h3>
-                    {item.selectedOptions && Object.keys(item.selectedOptions).length > 0 && (
-                      <div className="cart-row-options">
-                        {Object.entries(item.selectedOptions).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+              {items.map((item) => {
+                const tiers = item.bulkDiscounts ?? [];
+                const tier = applicableBulkDiscount(item.quantity, tiers);
+                const unitPrice = effectiveUnitPricePaise(item.pricePaise, item.quantity, tiers);
+                return (
+                  <div key={cartLineKey(item)} className="cart-row">
+                    <div className="cart-row-image">
+                      <Image src={item.imageUrl} alt={item.name} fill sizes="96px" />
+                    </div>
+                    <div className="cart-row-body">
+                      <h3>{item.name}</h3>
+                      {item.selectedOptions && Object.keys(item.selectedOptions).length > 0 && (
+                        <div className="cart-row-options">
+                          {Object.entries(item.selectedOptions).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+                        </div>
+                      )}
+                      <div className="cart-row-price">
+                        {tier ? (
+                          <>
+                            <s>{formatPaise(item.pricePaise, item.currency)}</s> {formatPaise(unitPrice, item.currency)} each
+                            <span className="cart-row-discount-badge"> {tier.percentOff}% off</span>
+                          </>
+                        ) : (
+                          <>{formatPaise(item.pricePaise, item.currency)} each</>
+                        )}
                       </div>
-                    )}
-                    <div className="cart-row-price">{formatPaise(item.pricePaise, item.currency)} each</div>
-                  </div>
-                  <div className="cart-row-qty">
+                    </div>
+                    <div className="cart-row-qty">
+                      <button
+                        type="button"
+                        aria-label="Decrease quantity"
+                        onClick={() => setQuantity(item.productId, item.selectedOptions, item.quantity - 1)}
+                      >
+                        −
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button
+                        type="button"
+                        aria-label="Increase quantity"
+                        onClick={() => setQuantity(item.productId, item.selectedOptions, item.quantity + 1)}
+                        disabled={item.stock !== null && item.quantity >= item.stock}
+                      >
+                        +
+                      </button>
+                    </div>
+                    <div className="cart-row-total">{formatPaise(unitPrice * item.quantity, item.currency)}</div>
                     <button
                       type="button"
-                      aria-label="Decrease quantity"
-                      onClick={() => setQuantity(item.productId, item.selectedOptions, item.quantity - 1)}
+                      className="cart-row-remove"
+                      onClick={() => {
+                        if (window.confirm(`Remove ${item.name} from your cart?`)) removeItem(item.productId, item.selectedOptions);
+                      }}
+                      aria-label={`Remove ${item.name}`}
                     >
-                      −
-                    </button>
-                    <span>{item.quantity}</span>
-                    <button
-                      type="button"
-                      aria-label="Increase quantity"
-                      onClick={() => setQuantity(item.productId, item.selectedOptions, item.quantity + 1)}
-                      disabled={item.stock !== null && item.quantity >= item.stock}
-                    >
-                      +
+                      Remove
                     </button>
                   </div>
-                  <div className="cart-row-total">{formatPaise(item.pricePaise * item.quantity, item.currency)}</div>
-                  <button
-                    type="button"
-                    className="cart-row-remove"
-                    onClick={() => {
-                      if (window.confirm(`Remove ${item.name} from your cart?`)) removeItem(item.productId, item.selectedOptions);
-                    }}
-                    aria-label={`Remove ${item.name}`}
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <aside className="cart-summary">

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Script from 'next/script';
 import { useCart, cartLineKey } from '@/components/shop/CartContext';
-import { formatPaise } from '@/lib/shop/money';
+import { formatPaise, effectiveUnitPricePaise } from '@/lib/shop/money';
 
 declare global {
   interface Window {
@@ -194,19 +194,28 @@ export default function CheckoutPage() {
 
             <aside className="cart-summary">
               <h2>Order Summary</h2>
-              {items.map((item) => (
-                <div key={cartLineKey(item)} className="cart-summary-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.1rem' }}>
-                  <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between' }}>
-                    <span>{item.name} × {item.quantity}</span>
-                    <strong>{formatPaise(item.pricePaise * item.quantity, item.currency)}</strong>
-                  </div>
-                  {item.selectedOptions && Object.keys(item.selectedOptions).length > 0 && (
-                    <div className="hint" style={{ fontSize: '0.78rem' }}>
-                      {Object.entries(item.selectedOptions).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+              {items.map((item) => {
+                const unitPrice = effectiveUnitPricePaise(item.pricePaise, item.quantity, item.bulkDiscounts ?? []);
+                const discounted = unitPrice !== item.pricePaise;
+                return (
+                  <div key={cartLineKey(item)} className="cart-summary-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.1rem' }}>
+                    <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between' }}>
+                      <span>{item.name} × {item.quantity}</span>
+                      <strong>{formatPaise(unitPrice * item.quantity, item.currency)}</strong>
                     </div>
-                  )}
-                </div>
-              ))}
+                    {item.selectedOptions && Object.keys(item.selectedOptions).length > 0 && (
+                      <div className="hint" style={{ fontSize: '0.78rem' }}>
+                        {Object.entries(item.selectedOptions).map(([k, v]) => `${k}: ${v}`).join(' · ')}
+                      </div>
+                    )}
+                    {discounted && (
+                      <div className="hint" style={{ fontSize: '0.78rem', color: '#1A7F37' }}>
+                        Bulk discount applied — was {formatPaise(item.pricePaise * item.quantity, item.currency)}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
               <div className="cart-summary-row cart-summary-total">
                 <span>Total</span>
                 <strong>{formatPaise(subtotalPaise)}</strong>

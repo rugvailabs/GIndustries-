@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getProductsByIds } from '@/lib/shop/products';
 import { createPendingOrder, attachRazorpayOrderId } from '@/lib/shop/orders';
 import { isRazorpayConfigured, createRazorpayOrder } from '@/lib/shop/razorpay';
+import { effectiveUnitPricePaise } from '@/lib/shop/money';
 
 export const runtime = 'nodejs';
 
@@ -81,8 +82,9 @@ export async function POST(request: Request) {
       }
     }
 
-    // Price is always taken from the DB, never trusted from the client.
-    lines.push({ productId: product.id, name: product.name, pricePaise: product.price_paise, quantity, selectedOptions });
+    // Price (and any bulk-quantity discount) is always computed from the DB, never trusted from the client.
+    const pricePaise = effectiveUnitPricePaise(product.price_paise, quantity, product.bulk_discounts);
+    lines.push({ productId: product.id, name: product.name, pricePaise, quantity, selectedOptions });
   }
 
   const { order } = await createPendingOrder(
