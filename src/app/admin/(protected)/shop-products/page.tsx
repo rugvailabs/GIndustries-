@@ -4,6 +4,7 @@ import { listMedia } from '@/lib/media';
 import { formatPaise } from '@/lib/shop/money';
 import { addProduct, toggleProductActive, removeProduct } from './actions';
 import ProductOptionsEditor from '@/components/admin/ProductOptionsEditor';
+import ProductGalleryEditor from '@/components/admin/ProductGalleryEditor';
 import ConfirmSubmitButton from '@/components/admin/ConfirmSubmitButton';
 
 export default async function ShopProductsPage() {
@@ -59,6 +60,7 @@ export default async function ShopProductsPage() {
             <label htmlFor="image_alt">Image alt text</label>
             <input id="image_alt" name="image_alt" type="text" />
           </div>
+          <ProductGalleryEditor mediaOptions={media} />
           <ProductOptionsEditor />
           <button type="submit" className="admin-btn admin-btn-primary">Add product</button>
         </form>

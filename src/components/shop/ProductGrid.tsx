@@ -24,6 +24,8 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
     Object.fromEntries(product.options.map((o) => [o.name, o.values[0] ?? ''])),
   );
+  const gallery = [{ src: product.image_url, alt: product.image_alt }, ...product.images];
+  const [activeImage, setActiveImage] = useState(0);
 
   const inCart = items
     .filter((i) => i.productId === product.id)
@@ -51,8 +53,24 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
   return (
     <Reveal className="product-card" index={index}>
       <figure>
-        <Image src={product.image_url} alt={product.image_alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
+        <Image src={gallery[activeImage].src} alt={gallery[activeImage].alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
       </figure>
+      {gallery.length > 1 && (
+        <div className="pc-thumbs">
+          {gallery.map((img, i) => (
+            <button
+              type="button"
+              key={i}
+              className={`pc-thumb${i === activeImage ? ' is-active' : ''}`}
+              onClick={() => setActiveImage(i)}
+              aria-label={`Show image ${i + 1} of ${product.name}`}
+              aria-current={i === activeImage}
+            >
+              <Image src={img.src} alt={img.alt} fill sizes="48px" />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="pc-body">
         <div className="pc-tag">{product.tag}</div>
         <h3>{product.name}</h3>

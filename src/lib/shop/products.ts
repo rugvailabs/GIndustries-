@@ -1,6 +1,7 @@
 import { query, queryOne } from '@/lib/db';
 
 export type ProductOption = { name: string; values: string[] };
+export type ProductImage = { src: string; alt: string };
 
 export type ShopProduct = {
   id: number;
@@ -16,6 +17,7 @@ export type ShopProduct = {
   active: boolean;
   sort_order: number;
   options: ProductOption[];
+  images: ProductImage[];
   created_at: string;
   updated_at: string;
 };
@@ -55,6 +57,7 @@ export async function createProduct(input: {
   stock: number | null;
   sort_order: number;
   options: ProductOption[];
+  images: ProductImage[];
 }): Promise<ShopProduct> {
   const baseSlug = slugify(input.name) || 'product';
   let slug = baseSlug;
@@ -64,10 +67,10 @@ export async function createProduct(input: {
     slug = `${baseSlug}-${suffix}`;
   }
   const row = await queryOne<ShopProduct>(
-    `INSERT INTO shop_products (slug, name, tag, description, image_url, image_alt, price_paise, stock, sort_order, options)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)
+    `INSERT INTO shop_products (slug, name, tag, description, image_url, image_alt, price_paise, stock, sort_order, options, images)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb)
      RETURNING *`,
-    [slug, input.name, input.tag, input.description, input.image_url, input.image_alt, input.price_paise, input.stock, input.sort_order, JSON.stringify(input.options)],
+    [slug, input.name, input.tag, input.description, input.image_url, input.image_alt, input.price_paise, input.stock, input.sort_order, JSON.stringify(input.options), JSON.stringify(input.images)],
   );
   if (!row) throw new Error('Failed to create product');
   return row;
@@ -85,13 +88,14 @@ export async function updateProduct(
     stock: number | null;
     sort_order: number;
     options: ProductOption[];
+    images: ProductImage[];
   },
 ): Promise<void> {
   await query(
     `UPDATE shop_products
-     SET name = $2, tag = $3, description = $4, image_url = $5, image_alt = $6, price_paise = $7, stock = $8, sort_order = $9, options = $10::jsonb, updated_at = now()
+     SET name = $2, tag = $3, description = $4, image_url = $5, image_alt = $6, price_paise = $7, stock = $8, sort_order = $9, options = $10::jsonb, images = $11::jsonb, updated_at = now()
      WHERE id = $1`,
-    [id, input.name, input.tag, input.description, input.image_url, input.image_alt, input.price_paise, input.stock, input.sort_order, JSON.stringify(input.options)],
+    [id, input.name, input.tag, input.description, input.image_url, input.image_alt, input.price_paise, input.stock, input.sort_order, JSON.stringify(input.options), JSON.stringify(input.images)],
   );
 }
 

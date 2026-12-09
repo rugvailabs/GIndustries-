@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import { uploadImage } from '@/lib/cloudinary';
-import { createProduct, updateProduct, setProductActive, deleteProduct, type ProductOption } from '@/lib/shop/products';
+import { createProduct, updateProduct, setProductActive, deleteProduct, type ProductOption, type ProductImage } from '@/lib/shop/products';
 import { rupeesToPaise } from '@/lib/shop/money';
 
 async function resolveImage(formData: FormData, fallbackUrl: string): Promise<string> {
@@ -39,6 +39,18 @@ function parseOptions(formData: FormData): ProductOption[] {
   return options;
 }
 
+function parseGallery(formData: FormData): ProductImage[] {
+  const srcs = formData.getAll('gallery_src').map((v) => String(v).trim());
+  const alts = formData.getAll('gallery_alt').map((v) => String(v).trim());
+  const images: ProductImage[] = [];
+  for (let i = 0; i < srcs.length; i++) {
+    const src = srcs[i];
+    if (!src) continue;
+    images.push({ src, alt: alts[i] ?? '' });
+  }
+  return images;
+}
+
 function parseProductFields(formData: FormData) {
   const name = String(formData.get('name') ?? '').trim();
   const tag = String(formData.get('tag') ?? '').trim();
@@ -60,6 +72,7 @@ function parseProductFields(formData: FormData) {
     stock: stockRaw === '' ? null : Math.max(0, Math.trunc(Number(stockRaw))),
     sort_order,
     options: parseOptions(formData),
+    images: parseGallery(formData),
   };
 }
 
