@@ -83,11 +83,26 @@ function ImageField({
   );
 }
 
-function InlineSaveButton({ onSave, saving }: { onSave: () => void; saving: boolean }) {
+function InlineSaveButtons({
+  onSave,
+  onCancel,
+  saving,
+  dirty,
+}: {
+  onSave: () => void;
+  onCancel: () => void;
+  saving: boolean;
+  dirty: boolean;
+}) {
   return (
-    <button type="button" className="admin-btn admin-btn-sm admin-btn-primary" onClick={onSave} disabled={saving}>
-      {saving ? 'Saving…' : 'Save'}
-    </button>
+    <div className="admin-inline-actions">
+      <button type="button" className="admin-btn admin-btn-sm admin-btn-primary" onClick={onSave} disabled={saving}>
+        {saving ? 'Saving…' : 'Save'}
+      </button>
+      <button type="button" className="admin-btn admin-btn-sm" onClick={onCancel} disabled={saving || !dirty}>
+        Cancel
+      </button>
+    </div>
   );
 }
 
@@ -98,7 +113,9 @@ function FieldRenderer({
   onChange,
   mediaOptions,
   onSave,
+  onCancel,
   saving,
+  dirty,
 }: {
   fields: FieldSchema[];
   value: unknown;
@@ -106,7 +123,9 @@ function FieldRenderer({
   onChange: (path: PathKey[], value: unknown) => void;
   mediaOptions: MediaItem[];
   onSave: () => void;
+  onCancel: () => void;
   saving: boolean;
+  dirty: boolean;
 }) {
   return (
     <>
@@ -163,9 +182,19 @@ function FieldRenderer({
             <fieldset key={f.key} className="admin-list-item">
               <legend className="admin-section-legend">
                 <strong>{f.label}</strong>
-                <InlineSaveButton onSave={onSave} saving={saving} />
+                <InlineSaveButtons onSave={onSave} onCancel={onCancel} saving={saving} dirty={dirty} />
               </legend>
-              <FieldRenderer fields={f.fields} value={v ?? {}} path={fieldPath} onChange={onChange} mediaOptions={mediaOptions} onSave={onSave} saving={saving} />
+              <FieldRenderer
+                fields={f.fields}
+                value={v ?? {}}
+                path={fieldPath}
+                onChange={onChange}
+                mediaOptions={mediaOptions}
+                onSave={onSave}
+                onCancel={onCancel}
+                saving={saving}
+                dirty={dirty}
+              />
             </fieldset>
           );
         }
@@ -179,7 +208,7 @@ function FieldRenderer({
                 <div className="admin-list-item-head">
                   <strong>#{i + 1}</strong>
                   <div className="admin-list-actions">
-                    <InlineSaveButton onSave={onSave} saving={saving} />
+                    <InlineSaveButtons onSave={onSave} onCancel={onCancel} saving={saving} dirty={dirty} />
                     <button type="button" className="admin-btn admin-btn-sm" disabled={i === 0} onClick={() => onChange(fieldPath, moveItem(items, i, i - 1))}>↑</button>
                     <button type="button" className="admin-btn admin-btn-sm" disabled={i === items.length - 1} onClick={() => onChange(fieldPath, moveItem(items, i, i + 1))}>↓</button>
                     <button
@@ -194,7 +223,17 @@ function FieldRenderer({
                     </button>
                   </div>
                 </div>
-                <FieldRenderer fields={f.itemFields} value={item} path={[...fieldPath, i]} onChange={onChange} mediaOptions={mediaOptions} onSave={onSave} saving={saving} />
+                <FieldRenderer
+                  fields={f.itemFields}
+                  value={item}
+                  path={[...fieldPath, i]}
+                  onChange={onChange}
+                  mediaOptions={mediaOptions}
+                  onSave={onSave}
+                  onCancel={onCancel}
+                  saving={saving}
+                  dirty={dirty}
+                />
               </div>
             ))}
             <button type="button" className="admin-btn" onClick={() => onChange(fieldPath, [...items, emptyListItem(f.itemFields)])}>
@@ -219,12 +258,21 @@ export default function ContentForm({
   mediaOptions: MediaItem[];
 }) {
   const [value, setValue] = useState<JsonRecord>(initialValue);
+  const [savedValue, setSavedValue] = useState<JsonRecord>(initialValue);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
+  const dirty = JSON.stringify(value) !== JSON.stringify(savedValue);
+
   function onChange(path: PathKey[], newVal: unknown) {
     setValue((prev) => setAt(prev, path, newVal) as JsonRecord);
+    setSuccess(false);
+  }
+
+  function cancel() {
+    setValue(savedValue);
+    setError(null);
     setSuccess(false);
   }
 
@@ -242,6 +290,7 @@ export default function ContentForm({
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || 'Save failed');
       }
+      setSavedValue(value);
       setSuccess(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed');
@@ -263,10 +312,25 @@ export default function ContentForm({
           Saved — live on the site now.
         </div>
       )}
-      <FieldRenderer fields={fields} value={value} path={[]} onChange={onChange} mediaOptions={mediaOptions} onSave={save} saving={saving} />
-      <button type="submit" className="admin-btn admin-btn-primary" disabled={saving}>
-        {saving ? 'Saving…' : 'Save changes'}
-      </button>
+      <FieldRenderer
+        fields={fields}
+        value={value}
+        path={[]}
+        onChange={onChange}
+        mediaOptions={mediaOptions}
+        onSave={save}
+        onCancel={cancel}
+        saving={saving}
+        dirty={dirty}
+      />
+      <div className="admin-inline-actions" style={{ marginTop: 'var(--space-2)' }}>
+        <button type="submit" className="admin-btn admin-btn-primary" disabled={saving}>
+          {saving ? 'Saving…' : 'Save changes'}
+        </button>
+        <button type="button" className="admin-btn" onClick={cancel} disabled={saving || !dirty}>
+          Cancel
+        </button>
+      </div>
     </form>
   );
 }
