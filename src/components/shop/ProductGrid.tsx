@@ -80,14 +80,12 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
 
   return (
     <>
-      <Reveal className="product-card" index={index}>
-        <button type="button" className="pc-image-trigger" onClick={() => setDetailsOpen(true)} aria-label={`View details for ${product.name}`}>
-          <figure>
-            <Image src={gallery[activeImage].src} alt={gallery[activeImage].alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
-          </figure>
-        </button>
+      <Reveal className="product-card" index={index} onClick={() => setDetailsOpen(true)}>
+        <figure className="pc-image-trigger">
+          <Image src={gallery[activeImage].src} alt={gallery[activeImage].alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
+        </figure>
         {gallery.length > 1 && (
-          <div className="pc-thumbs">
+          <div className="pc-thumbs" onClick={(e) => e.stopPropagation()}>
             {gallery.map((img, i) => (
               <button
                 type="button"
@@ -104,9 +102,7 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
         )}
         <div className="pc-body">
           <div className="pc-tag">{product.tag}</div>
-          <h3>
-            <button type="button" className="pc-name-link" onClick={() => setDetailsOpen(true)}>{product.name}</button>
-          </h3>
+          <h3 className="pc-name-link">{product.name}</h3>
           {product.tagline && <p className="pc-tagline">{product.tagline}</p>}
           <p>{product.description}</p>
           <div className="pc-price">{formatPaise(product.price_paise, product.currency)}</div>
@@ -115,12 +111,12 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
               {bulkDiscountLines.map((line) => <li key={line}>{line}</li>)}
             </ul>
           )}
-          {optionSelectors}
-          <div className="pc-actions">
+          {optionSelectors && <div onClick={(e) => e.stopPropagation()}>{optionSelectors}</div>}
+          <div className="pc-actions" onClick={(e) => e.stopPropagation()}>
             {addToCartButton}
             <Link href="/contact#contact" className="pc-enquire">Enquire <span aria-hidden>→</span></Link>
           </div>
-          <button type="button" className="pc-view-details" onClick={() => setDetailsOpen(true)}>View details <span aria-hidden>→</span></button>
+          <span className="pc-view-details">View details <span aria-hidden>→</span></span>
         </div>
       </Reveal>
 

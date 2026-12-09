@@ -8,6 +8,7 @@ type RevealProps = {
   /** Stagger index within a reveal-group — adds a matching transition delay. */
   index?: number;
   style?: CSSProperties;
+  onClick?: () => void;
 };
 
 // A single IntersectionObserver shared by every <Reveal> on the page, instead
@@ -34,7 +35,7 @@ function getSharedObserver(): IntersectionObserver | null {
   return sharedObserver;
 }
 
-export default function Reveal({ children, className = '', index, style }: RevealProps) {
+export default function Reveal({ children, className = '', index, style, onClick }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -60,7 +61,7 @@ export default function Reveal({ children, className = '', index, style }: Revea
   const mergedStyle = style || delayStyle ? { ...style, ...delayStyle } : undefined;
 
   return (
-    <div ref={ref} className={`reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`} style={mergedStyle}>
+    <div ref={ref} className={`reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`} style={mergedStyle} onClick={onClick}>
       {children}
     </div>
   );
