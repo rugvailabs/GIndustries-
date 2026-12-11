@@ -7,7 +7,7 @@ import type { HeaderContent } from '@/content/pages/header';
 import EditableText from '@/components/edit/EditableText';
 import EditableImage from '@/components/edit/EditableImage';
 import { useCart } from '@/components/shop/CartContext';
-import { IconCart } from '@/components/icons';
+import { IconCart, IconPhone } from '@/components/icons';
 
 function ChevronIcon() {
   return (
@@ -128,6 +128,14 @@ export default function Header({ content }: { content: HeaderContent }) {
         </nav>
 
         <div className="nav-cta">
+          <a
+            href={content.contact.phoneHref}
+            className="header-contact desktop-only"
+            aria-label={`Call ${content.contact.phone}`}
+            title={content.contact.phone}
+          >
+            <IconPhone />
+          </a>
           <Link href="/cart" className="nav-cart-link" aria-label={`Cart${count > 0 ? `, ${count} item${count === 1 ? '' : 's'}` : ''}`}>
             <span className="nav-cart-icon"><IconCart /></span>
             {count > 0 && <span className="nav-cart-badge">{count}</span>}

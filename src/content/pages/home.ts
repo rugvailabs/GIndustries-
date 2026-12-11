@@ -128,11 +128,11 @@ export const HOME_DEFAULTS: HomeContent = {
     titleLine1: 'Engineering the future.',
     titleEm: 'Challenge everything.',
     subtitle:
-      'A single-source manufacturing partner bridging conceptual design, structural simulation, heavy fabrication and precise post-processing — under one roof in Hyderabad, Telangana.',
-    primaryCtaLabel: 'Explore Capabilities',
-    primaryCtaHref: '#capabilities',
-    secondaryCtaLabel: 'Start a Project',
-    secondaryCtaHref: '#contact',
+      'G Industries is a single-source manufacturing and fabrication partner for Railways, EV, Electronics, Agri-Tech and BESS energy storage customers — engineering, fabricating and finishing every project under one roof in Hyderabad, Telangana.',
+    primaryCtaLabel: 'Request a Quote',
+    primaryCtaHref: '#contact',
+    secondaryCtaLabel: 'Explore Capabilities',
+    secondaryCtaHref: '#capabilities',
     image: {
       src: '/quality-images/9ab78c05-093b-405e-9850-54976077abdf.jpg',
       alt: 'The G Industries team on the shop floor at the Hyderabad facility, standing in front of a CNC press brake',

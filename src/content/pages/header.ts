@@ -9,6 +9,7 @@ export type HeaderNavItem = {
 
 export type HeaderContent = {
   logo: { src: string; alt: string };
+  contact: { phone: string; phoneHref: string; email: string; emailHref: string };
   navItems: HeaderNavItem[];
   ctaLabel: string;
   ctaHref: string;
@@ -16,6 +17,12 @@ export type HeaderContent = {
 
 export const HEADER_DEFAULTS: HeaderContent = {
   logo: { src: '/quality-images/logo.png', alt: 'G Industries logo' },
+  contact: {
+    phone: '+91 89776 50585',
+    phoneHref: 'tel:+918977650585',
+    email: 'mvskiran@gindustries.co.in',
+    emailHref: 'mailto:mvskiran@gindustries.co.in',
+  },
   navItems: [
     { label: 'About', href: '/about', children: [] },
     {
@@ -35,7 +42,7 @@ export const HEADER_DEFAULTS: HeaderContent = {
         { label: 'BESS Solutions', href: '/bess-solutions' },
       ],
     },
-    { label: 'Shop', href: '/products', children: [] },
+    { label: 'Products', href: '/products', children: [] },
     { label: 'Facilities', href: '/facilities', children: [] },
     { label: 'Projects', href: '/projects', children: [] },
     { label: 'Quality', href: '/quality-certifications', children: [] },
@@ -52,6 +59,9 @@ const navItemSchema = z.object({ label: z.string().min(1), href: z.string(), chi
 
 export const HEADER_SCHEMA = z.object({
   logo: z.object({ src: z.string().min(1), alt: z.string() }),
+  contact: z.object({
+    phone: z.string(), phoneHref: z.string(), email: z.string(), emailHref: z.string(),
+  }),
   navItems: z.array(navItemSchema),
   ctaLabel: z.string().min(1),
   ctaHref: z.string().min(1),
@@ -59,6 +69,14 @@ export const HEADER_SCHEMA = z.object({
 
 export const HEADER_FIELDS: FieldSchema[] = [
   { type: 'image', key: 'logo', label: 'Logo' },
+  {
+    type: 'object', key: 'contact', label: 'Header contact details (shown on desktop next to the menu)', fields: [
+      { type: 'text', key: 'phone', label: 'Phone (displayed text)' },
+      { type: 'url', key: 'phoneHref', label: 'Phone link', hint: 'e.g. tel:+918977650585' },
+      { type: 'text', key: 'email', label: 'Email (displayed text)' },
+      { type: 'url', key: 'emailHref', label: 'Email link', hint: 'e.g. mailto:you@company.com' },
+    ],
+  },
   {
     type: 'list',
     key: 'navItems',

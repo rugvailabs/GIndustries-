@@ -175,6 +175,16 @@ section { position: relative; }
 .nav-links a:hover { color: var(--gold); }
 
 .nav-cta { display: flex; align-items: center; gap: var(--space-3); }
+.header-contact { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: rgba(255,255,255,0.75); transition: color 220ms var(--ease); flex-shrink: 0; }
+.header-contact svg { width: 20px; height: 20px; }
+.header-contact:hover { color: var(--gold); }
+/* The 10-item nav already fills the header at common laptop widths (~1536px and
+   below) with almost no spare room, so this extra icon only shows once there's
+   real slack — see the nav simplification item in the improvements checklist
+   for the actual long-term fix. */
+@media (max-width: 1600px) {
+  .header-contact { display: none; }
+}
 .nav-cart-link { position: relative; display: inline-flex; align-items: center; justify-content: center; color: var(--white); width: 28px; height: 28px; flex-shrink: 0; }
 .nav-cart-icon { width: 24px; height: 24px; display: inline-flex; }
 .nav-cart-badge {
