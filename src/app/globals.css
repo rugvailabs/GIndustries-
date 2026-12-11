@@ -550,7 +550,7 @@ section { position: relative; }
 .contact-inner { position: relative; z-index: 1; text-align: center; }
 .contact-inner h2 { color: var(--white); font-size: clamp(2.2rem, 5vw, 4rem); max-width: 16ch; margin-inline: auto; margin-bottom: var(--space-4); }
 .contact-inner h2 em { font-style: normal; color: var(--gold); }
-.contact-lede { color: rgba(255,255,255,0.68); max-width: 56ch; margin: var(--space-3) auto var(--space-8); font-size: 1.05rem; }
+.contact-lede { color: rgba(255,255,255,0.68); max-width: 56ch; margin: var(--space-3) auto var(--space-5); font-size: 1.05rem; }
 .contact-actions { display: flex; justify-content: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-8); }
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); border-top: 1px solid var(--line-on-dark); padding-top: var(--space-5); text-align: left; max-width: 980px; margin-inline: auto; }
 .contact-item .icon { width: 28px; height: 28px; color: var(--gold); margin-bottom: var(--space-2); }
