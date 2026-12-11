@@ -11,8 +11,6 @@ export type HeaderContent = {
   logo: { src: string; alt: string };
   contact: { phone: string; phoneHref: string; email: string; emailHref: string };
   navItems: HeaderNavItem[];
-  ctaLabel: string;
-  ctaHref: string;
 };
 
 export const HEADER_DEFAULTS: HeaderContent = {
@@ -50,8 +48,6 @@ export const HEADER_DEFAULTS: HeaderContent = {
     { label: 'Blog', href: '/blog', children: [] },
     { label: 'Contact', href: '/contact', children: [] },
   ],
-  ctaLabel: 'Talk to Us',
-  ctaHref: '/contact',
 };
 
 const navChildSchema = z.object({ label: z.string().min(1), href: z.string().min(1) });
@@ -63,8 +59,6 @@ export const HEADER_SCHEMA = z.object({
     phone: z.string(), phoneHref: z.string(), email: z.string(), emailHref: z.string(),
   }),
   navItems: z.array(navItemSchema),
-  ctaLabel: z.string().min(1),
-  ctaHref: z.string().min(1),
 }) satisfies z.ZodType<HeaderContent>;
 
 export const HEADER_FIELDS: FieldSchema[] = [
@@ -97,6 +91,4 @@ export const HEADER_FIELDS: FieldSchema[] = [
       },
     ],
   },
-  { type: 'text', key: 'ctaLabel', label: 'Button text' },
-  { type: 'url', key: 'ctaHref', label: 'Button link' },
 ];

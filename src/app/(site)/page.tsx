@@ -483,7 +483,7 @@ export default async function HomePage() {
             <h2><EditableText slug="home" path="contactCta.heading">{contactCta.heading}</EditableText></h2>
           </Reveal>
           <Reveal>
-            <p><EditableText slug="home" path="contactCta.subcopy" multiline>{contactCta.subcopy}</EditableText></p>
+            <p className="contact-lede"><EditableText slug="home" path="contactCta.subcopy" multiline>{contactCta.subcopy}</EditableText></p>
           </Reveal>
           <Reveal className="contact-actions">
             <a href={`mailto:${contactCta.email}`} className="btn btn-gold">

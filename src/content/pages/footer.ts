@@ -45,7 +45,7 @@ export const FOOTER_DEFAULTS: FooterContent = {
         { label: 'mvskiran@gindustries.co.in', href: 'mailto:mvskiran@gindustries.co.in' },
         { label: '+91 89776 50585', href: 'tel:+918977650585' },
         { label: 'Gandi Maisamma, Dundigal, Hyderabad', href: '' },
-        { label: 'Hours: [confirm working hours with management]', href: '' },
+        { label: 'Hours: 9:00 AM – 7:00 PM', href: '' },
       ],
     },
   ],

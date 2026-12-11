@@ -130,21 +130,14 @@ export default function Header({ content }: { content: HeaderContent }) {
         </div>
 
         <div className="nav-cta">
-          <a
-            href={content.contact.phoneHref}
-            className="header-contact desktop-only"
-            aria-label={`Call ${content.contact.phone}`}
-            title={content.contact.phone}
-          >
-            <IconPhone />
-          </a>
           <Link href="/cart" className="nav-cart-link" aria-label={`Cart${count > 0 ? `, ${count} item${count === 1 ? '' : 's'}` : ''}`}>
             <span className="nav-cart-icon"><IconCart /></span>
             {count > 0 && <span className="nav-cart-badge">{count}</span>}
           </Link>
-          <Link href={content.ctaHref} className="btn btn-outline-light desktop-only">
-            <EditableText slug="global.header" path="ctaLabel">{content.ctaLabel}</EditableText>
-          </Link>
+          <a href={content.contact.phoneHref} className="btn btn-outline-light desktop-only">
+            <IconPhone />
+            <EditableText slug="global.header" path="contact.phone">{content.contact.phone}</EditableText>
+          </a>
           <button
             className={`nav-toggle${mobileOpen ? ' is-open' : ''}`}
             id="navToggle"
