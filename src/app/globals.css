@@ -154,7 +154,11 @@ section { position: relative; }
   padding-block: 1.1rem;
   transition: background 280ms var(--ease), padding 280ms var(--ease), box-shadow 280ms var(--ease);
 }
-.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+/* Wider than the page's standard 1280px container: the logo + full 10-item nav
+   + cart + CTA need ~1401px to lay out on one line without wrapping or shrinking,
+   more than the old 1280px cap gave even on common 1366-1536px laptop widths. */
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); max-width: 1560px; }
+.site-header-left { display: flex; align-items: center; gap: var(--space-5); flex-shrink: 0; }
 .site-header.is-scrolled {
   background: rgba(0,11,36,0.92);
   backdrop-filter: blur(10px);
@@ -170,7 +174,7 @@ section { position: relative; }
 .brand img { height: 64px; width: auto; display: block; flex-shrink: 0; transition: height 280ms var(--ease); }
 .brand-word { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--white); transition: color 280ms var(--ease); }
 
-.nav-links { display: flex; align-items: center; gap: var(--space-5); font-family: var(--font-ui); font-weight: 600; font-size: 0.92rem; }
+.nav-links { display: flex; align-items: center; gap: 2.25rem; font-family: var(--font-ui); font-weight: 600; font-size: 0.92rem; }
 .nav-links a { color: rgba(255,255,255,0.88); transition: color 220ms var(--ease); position: relative; }
 .nav-links a:hover { color: var(--gold); }
 
@@ -178,11 +182,9 @@ section { position: relative; }
 .header-contact { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: rgba(255,255,255,0.75); transition: color 220ms var(--ease); flex-shrink: 0; }
 .header-contact svg { width: 20px; height: 20px; }
 .header-contact:hover { color: var(--gold); }
-/* The 10-item nav already fills the header at common laptop widths (~1536px and
-   below) with almost no spare room, so this extra icon only shows once there's
-   real slack — see the nav simplification item in the improvements checklist
-   for the actual long-term fix. */
-@media (max-width: 1600px) {
+/* Below this, the header container is narrower than the ~1401px the logo + full
+   nav + cart + CTA need, so this icon would push the layout into overflow. */
+@media (max-width: 1410px) {
   .header-contact { display: none; }
 }
 .nav-cart-link { position: relative; display: inline-flex; align-items: center; justify-content: center; color: var(--white); width: 28px; height: 28px; flex-shrink: 0; }

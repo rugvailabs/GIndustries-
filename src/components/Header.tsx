@@ -66,6 +66,7 @@ export default function Header({ content }: { content: HeaderContent }) {
   return (
     <header ref={headerRef} className={`site-header${scrolled || noHero ? ' is-scrolled' : ''}${mobileOpen ? ' nav-open' : ''}`}>
       <div className="container">
+        <div className="site-header-left">
         <Link href="/" className="brand">
           <EditableImage slug="global.header" path="logo" src={content.logo.src} alt={content.logo.alt} width={450} height={300} priority />
         </Link>
@@ -126,6 +127,7 @@ export default function Header({ content }: { content: HeaderContent }) {
             );
           })}
         </nav>
+        </div>
 
         <div className="nav-cta">
           <a
