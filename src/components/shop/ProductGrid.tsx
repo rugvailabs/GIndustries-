@@ -112,11 +112,13 @@ function ProductCard({ product, index }: { product: ShopProduct; index: number }
             </ul>
           )}
           {optionSelectors && <div onClick={(e) => e.stopPropagation()}>{optionSelectors}</div>}
+          <div className="pc-links-row">
+            <span className="pc-view-details">View details <span aria-hidden>→</span></span>
+            <Link href="/contact#contact" className="pc-enquire" onClick={(e) => e.stopPropagation()}>Enquire <span aria-hidden>→</span></Link>
+          </div>
           <div className="pc-actions" onClick={(e) => e.stopPropagation()}>
             {addToCartButton}
-            <Link href="/contact#contact" className="pc-enquire">Enquire <span aria-hidden>→</span></Link>
           </div>
-          <span className="pc-view-details">View details <span aria-hidden>→</span></span>
         </div>
       </Reveal>
 
