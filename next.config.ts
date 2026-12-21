@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   experimental: {
     // Default is 1MB; admin product-image uploads (phone photos) routinely exceed that.
-    serverActions: { bodySizeLimit: "10mb" },
+    // Cap at 5MB — resolveImage() in shop-products/actions.ts rejects files above this too.
+    serverActions: { bodySizeLimit: "5mb" },
   },
   images: {
     qualities: [70, 75, 80],

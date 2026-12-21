@@ -15,9 +15,12 @@ import {
 } from '@/lib/shop/products';
 import { rupeesToPaise } from '@/lib/shop/money';
 
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
 async function resolveImage(formData: FormData, fallbackUrl: string): Promise<string> {
   const file = formData.get('image_file');
   if (file instanceof File && file.size > 0) {
+    if (file.size > MAX_IMAGE_BYTES) throw new Error('Image must be 5MB or smaller');
     const buffer = Buffer.from(await file.arrayBuffer());
     const result = await uploadImage(buffer, file.name);
     return result.secure_url;
