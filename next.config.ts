@@ -5,6 +5,13 @@ const withBundleAnalyzer = createBundleAnalyzer({ enabled: process.env.ANALYZE =
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Self-hosted on a bare EC2 instance (no platform build step) - standalone output
+  // traces only the node_modules the server actually needs into .next/standalone.
+  output: "standalone",
+  experimental: {
+    // Default is 1MB; admin product-image uploads (phone photos) routinely exceed that.
+    serverActions: { bodySizeLimit: "10mb" },
+  },
   images: {
     qualities: [70, 75, 80],
     // Prefer AVIF (smaller) over WebP where the requesting browser supports it.

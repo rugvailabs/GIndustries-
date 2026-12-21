@@ -40,7 +40,7 @@ export const HEADER_DEFAULTS: HeaderContent = {
         { label: 'BESS Solutions', href: '/bess-solutions' },
       ],
     },
-    { label: 'Products', href: '/products', children: [] },
+    { label: 'Shop', href: '/products', children: [] },
     { label: 'Facilities', href: '/facilities', children: [] },
     { label: 'Projects', href: '/projects', children: [] },
     { label: 'Quality', href: '/quality-certifications', children: [] },
