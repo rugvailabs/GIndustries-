@@ -72,7 +72,7 @@ export default async function HomePage() {
               <div className="stat-label">Founded</div>
             </div>
             <div className="stat">
-              <div className="stat-num"><Counter to={stats.expansionLandSqm} /> sqm</div>
+              <div className="stat-num"><Counter to={stats.expansionLandSqm} /> sft</div>
               <div className="stat-label">Expansion Land</div>
             </div>
             <div className="stat">
@@ -112,7 +112,7 @@ export default async function HomePage() {
                 <div className="stat-label">Founded</div>
               </div>
               <div className="mini-stat">
-                <div className="stat-num"><EditableText slug="home" path="stats.expansionLandSqm" numeric>{stats.expansionLandSqm}</EditableText> sqm</div>
+                <div className="stat-num"><EditableText slug="home" path="stats.expansionLandSqm" numeric>{stats.expansionLandSqm}</EditableText> sft</div>
                 <div className="stat-label">Expansion Land</div>
               </div>
               <div className="mini-stat">

@@ -390,7 +390,7 @@ export const HOME_FIELDS: FieldSchema[] = [
   {
     type: 'object', key: 'stats', label: 'Shared stats (used in hero + about section)', fields: [
       { type: 'number', key: 'founded', label: 'Founded (year)' },
-      { type: 'number', key: 'expansionLandSqm', label: 'Expansion land (sqm)' },
+      { type: 'number', key: 'expansionLandSqm', label: 'Expansion land (sft)' },
       { type: 'number', key: 'workforce', label: 'Workforce count' },
       { type: 'text', key: 'workforceSuffix', label: 'Workforce suffix', hint: 'e.g. "+"' },
       { type: 'text', key: 'locationLine1', label: 'Location line 1' },
