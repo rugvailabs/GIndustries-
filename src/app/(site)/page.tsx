@@ -457,14 +457,6 @@ export default async function HomePage() {
               <p>Zero Defect Zero Effect (ZED) Silver certification, recognizing quality and sustainable manufacturing practices.</p>
               <span className="cert-no">ZED Silver — Ministry of MSME, Government of India</span>
             </Reveal>
-            <Reveal className="cert-card" index={5}>
-              <div className="icon">
-                <IconChip />
-              </div>
-              <h3>Toshiba</h3>
-              <p>Approved vendor certification from Toshiba, recognizing G Industries as a qualified manufacturing partner.</p>
-              <span className="cert-no">Approved Vendor — Toshiba</span>
-            </Reveal>
           </div>
           <Reveal>
             <blockquote className="quality-quote">

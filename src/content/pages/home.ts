@@ -301,7 +301,7 @@ export const HOME_DEFAULTS: HomeContent = {
     eyebrow: 'Our Valued Customers',
     heading: 'Trusted by industry leaders',
     intro: "From railway PSUs and defence-linked enterprises to EV innovators and energy pioneers, G Industries is proud to serve 25+ organizations across India's most demanding sectors.",
-    featured: ['Medha Servo Drives', 'BHEL', 'HBL', 'VEM Technologies', 'ECIL'].map((name) => ({ name })),
+    featured: ['Medha Servo Drives', 'BHEL', 'HBL', 'VEM Technologies', 'ECIL', 'Toshiba'].map((name) => ({ name })),
     other: [
       'RCF Kapurthala', 'Medha — Powering Mobility', 'Medha Electrical Contractors', 'Medha Marine',
       'BHEL — R&D Balanagar', 'BHEL — RC Puram', 'Cygni Energy', 'Nexigo Energy', 'Axonify Tech Systems',
