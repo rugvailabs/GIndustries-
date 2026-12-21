@@ -28,9 +28,9 @@ export function effectiveUnitPricePaise(basePricePaise: number, quantity: number
   return Math.round(basePricePaise * (1 - tier.percentOff / 100));
 }
 
-/** Human-readable summary like "Buy 5-15: 5% off · Buy 16+: 10% off", sorted by minQty. */
+/** Human-readable summary like "Buy 5-15, Get 5% off · Buy 16+, Get 10% off", sorted by minQty. */
 export function describeBulkDiscounts(tiers: BulkDiscountTier[]): string[] {
   return [...tiers]
     .sort((a, b) => a.minQty - b.minQty)
-    .map((t) => `Buy ${t.minQty}${t.maxQty !== null ? `-${t.maxQty}` : '+'}: ${t.percentOff}% off`);
+    .map((t) => `Buy ${t.minQty}${t.maxQty !== null ? `-${t.maxQty}` : '+'}, Get ${t.percentOff}% off`);
 }
