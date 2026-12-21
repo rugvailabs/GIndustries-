@@ -421,7 +421,8 @@ section { position: relative; }
 .pc-tag { font-family: var(--font-ui); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold-dim); margin-bottom: 0.3rem; }
 .pc-tagline { font-size: 0.85rem; font-style: italic; color: var(--ink-soft); margin-bottom: 0.4rem; }
 .pc-price { font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-950); margin-bottom: var(--space-2); }
-.pc-bulk-hint { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--gold-dim); font-weight: 600; margin-bottom: var(--space-2); padding: 0; }
+.pc-bulk-hint { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: var(--space-2); padding: 0; }
+.pc-bulk-hint li { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; line-height: 1.4; color: var(--navy-950); background: #FBF0C2; border: 1px solid var(--gold); border-radius: 4px; padding: 0.35rem 0.6rem; }
 .pc-options { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: var(--space-2); }
 .pc-option { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .pc-option label { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
