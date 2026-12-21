@@ -21,6 +21,7 @@ import {
   IconTruckCheck,
   IconGst,
   IconBuilding,
+  IconMedal,
   IconPin,
   IconMail,
   IconPhone,
@@ -439,6 +440,30 @@ export default async function HomePage() {
               <h3>Udyam / MSME Registered</h3>
               <p>Classified as a Micro Enterprise under the Ministry of MSME, Government of India — Manufacturing.</p>
               <span className="cert-no">UDYAM-TS-20-0052717</span>
+            </Reveal>
+            <Reveal className="cert-card" index={3}>
+              <div className="icon">
+                <IconRail />
+              </div>
+              <h3>Railway Vendor Approved Certificate</h3>
+              <p>Approved vendor certification for Indian Railways, authorizing participation in railway tenders and procurement.</p>
+              <span className="cert-no">Registered Vendor — Indian Railways</span>
+            </Reveal>
+            <Reveal className="cert-card" index={4}>
+              <div className="icon">
+                <IconMedal />
+              </div>
+              <h3>ZED Silver Certificate</h3>
+              <p>Zero Defect Zero Effect (ZED) Silver certification, recognizing quality and sustainable manufacturing practices.</p>
+              <span className="cert-no">ZED Silver — Ministry of MSME, Government of India</span>
+            </Reveal>
+            <Reveal className="cert-card" index={5}>
+              <div className="icon">
+                <IconChip />
+              </div>
+              <h3>Toshiba</h3>
+              <p>Approved vendor certification from Toshiba, recognizing G Industries as a qualified manufacturing partner.</p>
+              <span className="cert-no">Approved Vendor — Toshiba</span>
             </Reveal>
           </div>
           <Reveal>
