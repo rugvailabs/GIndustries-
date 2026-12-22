@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 });
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' });
 
-const HOME_TITLE = 'G Industries — Precision Engineering & Turnkey Manufacturing';
+const HOME_TITLE = 'GIndustries';
 const HOME_DESCRIPTION =
   'ISO 9001:2015 certified, single-source manufacturer in Hyderabad — fabrication, finishing and BESS container manufacturing for Railways, EV and Electronics.';
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
-    template: '%s — G Industries',
+    template: '%s — GIndustries',
   },
   description: HOME_DESCRIPTION,
   alternates,
@@ -44,7 +44,9 @@ export const metadata: Metadata = {
 const ORGANIZATION_JSON_LD_BASE = {
   '@context': 'https://schema.org',
   '@type': 'ManufacturingBusiness',
-  name: SITE_NAME,
+  // Registered legal/business name — kept distinct from SITE_NAME (the "GIndustries"
+  // brand string used for the WebSite schema, og:site_name and page titles).
+  name: 'G Industries',
   url: SITE_URL,
   image: `${SITE_URL}/quality-images/9ab78c05-093b-405e-9850-54976077abdf.jpg`,
   description: HOME_DESCRIPTION,
@@ -78,6 +80,13 @@ const ORGANIZATION_JSON_LD_BASE = {
   // verified source for either exists in the current site content yet.
 };
 
+const WEBSITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: SITE_URL,
+};
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const headerContent = await getPageContent('global.header', HEADER_DEFAULTS);
 
@@ -93,6 +102,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {/* eslint-disable-next-line @next/next/no-danger -- static, server-rendered JSON-LD from our own content */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
         />
         {children}
       </body>

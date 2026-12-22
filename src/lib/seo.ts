@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = 'https://gindustries.co.in';
-export const SITE_NAME = 'G Industries';
+export const SITE_URL = 'https://www.gindustries.co.in';
+export const SITE_NAME = 'GIndustries';
 export const DEFAULT_OG_IMAGE = '/images/og/default-team-shopfloor.jpg';
 
 type PageMetadataInput = {
@@ -27,7 +27,7 @@ export function pageMetadata({
   image = DEFAULT_OG_IMAGE,
   imageAlt,
 }: PageMetadataInput): Metadata {
-  const url = `${SITE_URL}${path}`;
+  const url = path ? `${SITE_URL}${path}` : `${SITE_URL}/`;
   const fullTitle = path ? `${title} — ${SITE_NAME}` : title;
 
   return {

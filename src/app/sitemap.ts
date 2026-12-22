@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
+import { BLOG_POSTS } from '@/lib/blog';
 
-const BASE_URL = 'https://gindustries.co.in';
+const BASE_URL = 'https://www.gindustries.co.in';
 
 const ROUTES = [
   '',
@@ -19,17 +20,14 @@ const ROUTES = [
   '/blog',
 ];
 
-const BLOG_ROUTES = [
-  '/blog/bess-container-specifications',
-  '/blog/how-bess-containers-are-made',
-  '/blog/arc-vs-mig-vs-tig-welding',
-  '/blog/iso-9001-vs-iso-14001',
-];
+// Derived from BLOG_POSTS (the single source of truth for blog slugs) so a new
+// post is picked up automatically instead of needing a second route list here.
+const BLOG_ROUTES = BLOG_POSTS.map((post) => `/blog/${post.slug}`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...ROUTES.map((route) => ({
-      url: `${BASE_URL}${route}`,
+      url: route === '' ? `${BASE_URL}/` : `${BASE_URL}${route}`,
       changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
       priority: route === '' ? 1 : 0.7,
     })),
