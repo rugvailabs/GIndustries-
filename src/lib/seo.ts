@@ -4,6 +4,11 @@ export const SITE_URL = 'https://www.gindustries.co.in';
 export const SITE_NAME = 'GIndustries';
 export const DEFAULT_OG_IMAGE = '/images/og/default-team-shopfloor.jpg';
 
+/** Prefixes SITE_URL onto a relative path; leaves already-absolute URLs (e.g. Cloudinary) untouched. */
+export function absoluteUrl(src: string) {
+  return src.startsWith('http') ? src : `${SITE_URL}${src}`;
+}
+
 type PageMetadataInput = {
   /** Page-level title, e.g. "About Us" — the site suffix is added automatically. */
   title: string;

@@ -28,7 +28,7 @@ export const PROJECTS_DEFAULTS: ProjectsContent = {
       desc: 'Manufactured custom 10-foot and 20-foot BESS Containers for large-scale energy storage deployments.',
       note: "Spanning three of G Industries' core sectors — BESS energy storage, railways, and electric vehicles — in a single engagement.",
       image: { src: '/quality-images/file_00000000d7bc81f49164140fc69f24c1.png', alt: 'Welded steel BESS container structural base and chassis in the fabrication shop' },
-      cap: 'Container chassis fabrication, Unit 2',
+      cap: 'Container chassis fabrication, Unit 3',
     },
     {
       num: '02', client: 'BHEL', title: 'Power Containers',

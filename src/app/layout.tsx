@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
 import { Kanit, DM_Sans, Inter } from 'next/font/google';
 import './globals.css';
-import { pageMetadata, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { pageMetadata, SITE_URL, SITE_NAME, absoluteUrl } from '@/lib/seo';
 import { getPageContent } from '@/lib/content';
 import { HEADER_DEFAULTS } from '@/content/pages/header';
-
-function absoluteUrl(src: string) {
-  return src.startsWith('http') ? src : `${SITE_URL}${src}`;
-}
 
 const kanit = Kanit({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-kanit', display: 'swap' });
 const dmSans = DM_Sans({

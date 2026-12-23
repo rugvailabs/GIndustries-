@@ -213,7 +213,8 @@ export const HOME_DEFAULTS: HomeContent = {
     intro: 'A continuously modernized facility footprint across Hyderabad, purpose-built for heavy fabrication and BESS container manufacturing.',
     stats: [
       { num: '13,000 sft', label: 'Unit 1 Covered Area' },
-      { num: '30,000 sft', label: 'Unit 2 — BESS Container Mfg.' },
+      { num: '10,000 sft', label: 'Unit 2 Covered Area' },
+      { num: '30,000 sft', label: 'Unit 3 — BESS Container Mfg.' },
       { num: '40,000 sft', label: 'Available for Expansion' },
     ],
     galleryImages: [
@@ -273,7 +274,7 @@ export const HOME_DEFAULTS: HomeContent = {
         num: '01', client: 'Medha Servo Drives', title: 'BESS Container, Railways & EV',
         desc: 'Manufactured custom 10-foot and 20-foot BESS Containers for large-scale energy storage deployments.',
         image: { src: '/quality-images/file_00000000d7bc81f49164140fc69f24c1.png', alt: 'Welded steel BESS container structural base and chassis in the fabrication shop' },
-        cap: 'Container chassis fabrication, Unit 2',
+        cap: 'Container chassis fabrication, Unit 3',
       },
       {
         num: '02', client: 'BHEL', title: 'Power Containers',

@@ -4,7 +4,7 @@ import ContactCta from '@/components/ContactCta';
 import FAQSection from '@/components/FAQSection';
 import EditableText from '@/components/edit/EditableText';
 import ProductGrid from '@/components/shop/ProductGrid';
-import { pageMetadata, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { pageMetadata, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/seo';
 import { getPageContent } from '@/lib/content';
 import { PRODUCTS_DEFAULTS } from '@/content/pages/products';
 import { listActiveProducts } from '@/lib/shop/products';
@@ -43,7 +43,7 @@ export default async function ProductsPage() {
         position: i + 1,
         price: paiseToRupees(p.price_paise),
         priceCurrency: p.currency,
-        itemOffered: { '@type': 'Product', name: p.name, description: p.description, image: `${SITE_URL}${p.image_url}` },
+        itemOffered: { '@type': 'Product', name: p.name, description: p.description, image: absoluteUrl(p.image_url) },
       })),
     },
   };

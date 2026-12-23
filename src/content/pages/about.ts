@@ -53,7 +53,7 @@ export const ABOUT_DEFAULTS: AboutContent = {
     { year: '2023', title: 'Welding Capability Added', copy: 'Laser welding and TIG/MIG/ARC welding capability commissioned across the shop floor.' },
     { year: '2024', title: 'Major Equipment Investment', copy: 'CNC press brake (Hindustan, 100T), Senfeng sheet & pipe laser cutting, and pipe bending equipment added.' },
     { year: '2025', title: 'Continued Expansion', copy: 'Additional MIG welding (200A), a 20-ton power press, and a drilling machine commissioned.' },
-    { year: '2026', title: 'Unit 2 Commissioned', copy: 'Deburring machine and a 50-ton power press added; Unit 2 — a 30,000 sft BESS Container Manufacturing facility — under active expansion.' },
+    { year: '2026', title: 'Unit 3 Commissioned', copy: 'Deburring machine and a 50-ton power press added; Unit 3 — a 30,000 sft BESS Container Manufacturing facility — under active expansion.' },
   ],
   pillars: [
     { title: 'Single-Source Accountability', copy: 'One partner owns design, simulation, fabrication and finishing — no handoffs, no gaps between vendors.' },

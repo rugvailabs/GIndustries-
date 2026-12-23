@@ -29,10 +29,11 @@ export const FACILITIES_DEFAULTS: FacilitiesContent = {
   },
   stats: [
     { num: '13,000 sft', label: 'Unit 1 Covered Area' },
-    { num: '30,000 sft', label: 'Unit 2 — BESS Container Mfg.' },
+    { num: '10,000 sft', label: 'Unit 2 Covered Area' },
+    { num: '30,000 sft', label: 'Unit 3 — BESS Container Mfg.' },
     { num: '40,000 sft', label: 'Available for Expansion' },
   ],
-  expansionNote: "Unit 2 (BESS Container Manufacturing) is an active expansion project — currently being built out to extend G Industries' single-source capability, alongside the established Unit 1 fabrication shop.",
+  expansionNote: "Unit 3 (BESS Container Manufacturing) is an active expansion project — currently being built out to extend G Industries' single-source capability, alongside the established Unit 1 and Unit 2 fabrication shops.",
   registered: {
     eyebrow: 'Registered Facility',
     heading: 'A purpose-built home for precision manufacturing',
@@ -58,9 +59,9 @@ export const FACILITIES_DEFAULTS: FacilitiesContent = {
     { image: { src: '/quality-images/Inspection room.png', alt: 'Quality Department entrance, alternate view' }, cap: 'Quality Department, Unit 1' },
   ],
   faqs: [
-    { q: 'What is the total manufacturing area of the G Industries facility?', a: 'The Hyderabad facility spans 13,000 sft (Unit 1, covered fabrication area) and 30,000 sft (Unit 2, BESS container manufacturing), with a further 40,000 sft available for expansion.' },
-    { q: 'What is each unit of the G Industries facility used for?', a: 'Unit 1 houses heavy structural fabrication and welding, and Unit 2 is purpose-built for BESS (Battery Energy Storage System) container manufacturing.' },
-    { q: 'Is G Industries currently expanding its manufacturing capacity?', a: 'Yes. Unit 2 (BESS Container Manufacturing) is an active expansion project currently being built out alongside the established Unit 1 fabrication shop, with 40,000 sft of additional land available for further growth.' },
+    { q: 'What is the total manufacturing area of the G Industries facility?', a: 'The Hyderabad facility spans three units — 13,000 sft (Unit 1), 10,000 sft (Unit 2), and 30,000 sft (Unit 3, BESS container manufacturing) — with a further 40,000 sft available for expansion.' },
+    { q: 'What is each unit of the G Industries facility used for?', a: 'Unit 1 and Unit 2 house heavy structural fabrication and welding, and Unit 3 is purpose-built for BESS (Battery Energy Storage System) container manufacturing.' },
+    { q: 'Is G Industries currently expanding its manufacturing capacity?', a: 'Yes. Unit 3 (BESS Container Manufacturing) is an active expansion project currently being built out alongside the established Unit 1 and Unit 2 fabrication shops, with 40,000 sft of additional land available for further growth.' },
     { q: 'Does the facility have a dedicated quality inspection area?', a: 'Yes — the registered plant layout includes a dedicated QA / Final Inspection area alongside Fabrication & Welding, Stores, Office, and Dispatch sections, all organized around a single-source production workflow.' },
   ],
   ctaImage: { src: '/quality-images/9ab78c05-093b-405e-9850-54976077abdf.jpg', alt: 'The G Industries team on the shop floor at the Hyderabad facility' },

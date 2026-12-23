@@ -33,7 +33,7 @@ export const BESS_SOLUTIONS_DEFAULTS: BessSolutionsContent = {
     subtitle: 'Custom-engineered container ecosystems for Battery Energy Storage Systems (BESS) and severe-duty industrial applications — engineered for thermal management, structural integrity, and operational safety.',
   },
   image1: { src: '/quality-images/file_000000005b9481fabfbaf36350a99db5 (1).png', alt: 'Large welded steel container chassis under fabrication, with G Industries signage visible' },
-  caption1: 'Container structural base under fabrication — Unit 2, BESS Manufacturing',
+  caption1: 'Container structural base under fabrication — Unit 3, BESS Manufacturing',
   image2: { src: '/quality-images/f31fc7ce-e1bc-4df0-8d2f-bfa8ce511d00.png', alt: 'Steel I-beam chassis frame for a battery energy storage container, raised on support legs' },
   caption2: 'I-beam chassis, engineered for heavy structural loads',
   eyebrow: 'Custom-Engineered Container Ecosystems',
@@ -57,11 +57,11 @@ export const BESS_SOLUTIONS_DEFAULTS: BessSolutionsContent = {
     title: 'BESS Container, Railways & EV',
     desc: 'Manufactured custom 10-foot and 20-foot BESS Containers for large-scale energy storage deployments.',
     image: { src: '/quality-images/file_00000000d7bc81f49164140fc69f24c1.png', alt: 'Steel I-beam chassis frame for a battery energy storage container' },
-    caption: 'I-beam chassis, Unit 2',
+    caption: 'I-beam chassis, Unit 3',
   },
   expansion: {
     num: '30,000 sft',
-    label: 'Unit 2 — BESS Container Manufacturing (active expansion)',
+    label: 'Unit 3 — BESS Container Manufacturing (active expansion)',
     note: 'Standard BESS container configurations are on track to join the product catalog — until then, every size is available as a custom fabrication engagement.',
   },
   faqs: [
