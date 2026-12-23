@@ -189,7 +189,6 @@ export default function CheckoutPage() {
               <button type="submit" className="btn btn-gold form-submit" disabled={!canSubmit}>
                 {submitting ? 'Processing…' : `Pay ${formatPaise(subtotalPaise)}`}
               </button>
-              <p className="hint">Demo payment via Razorpay test mode. No real charge is made.</p>
             </form>
 
             <aside className="cart-summary">
