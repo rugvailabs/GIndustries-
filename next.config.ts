@@ -5,8 +5,10 @@ const withBundleAnalyzer = createBundleAnalyzer({ enabled: process.env.ANALYZE =
 
 const nextConfig: NextConfig = {
   /* config options here */
-  // Self-hosted on a bare EC2 instance (no platform build step) - standalone output
-  // traces only the node_modules the server actually needs into .next/standalone.
+  // Currently deployed on Vercel, which ignores this and uses its own build
+  // pipeline — kept for a planned migration to a self-hosted platform (e.g.
+  // Railway), where standalone output (tracing only the node_modules the
+  // server actually needs into .next/standalone) becomes load-bearing again.
   output: "standalone",
   // Output-file-tracing only follows JS require()s, so it can't see that sharp's
   // native addon dynamically links libvips DLLs/SOs at runtime — without this,
