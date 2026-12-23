@@ -19,6 +19,10 @@ const ROUTES = [
   '/clients',
   '/contact',
   '/blog',
+  '/privacy-policy',
+  '/terms-conditions',
+  '/shipping-policy',
+  '/refund-policy',
 ];
 
 // Derived from BLOG_POSTS (the single source of truth for blog slugs) so a new

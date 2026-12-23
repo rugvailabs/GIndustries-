@@ -189,6 +189,10 @@ export default function CheckoutPage() {
               <button type="submit" className="btn btn-gold form-submit" disabled={!canSubmit}>
                 {submitting ? 'Processing…' : `Pay ${formatPaise(subtotalPaise)}`}
               </button>
+              <p className="hint">
+                By placing this order you agree to our <Link href="/terms-conditions">Terms</Link>,{' '}
+                <Link href="/shipping-policy">Shipping</Link>, and <Link href="/refund-policy">Refund</Link> policies.
+              </p>
             </form>
 
             <aside className="cart-summary">

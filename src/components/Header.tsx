@@ -59,9 +59,10 @@ export default function Header({ content }: { content: HeaderContent }) {
   const isParentActive = (children: { href: string }[]) => children.some((c) => c.href === pathname);
 
   // Every other page sits on a dark PageHero image, so the header can start transparent
-  // and pick up its solid background only once scrolled. Cart/checkout have no hero image
-  // behind them, so the header needs that solid background from the very top of the page.
-  const noHero = pathname === '/cart' || pathname.startsWith('/checkout');
+  // and pick up its solid background only once scrolled. Cart/checkout/legal pages have
+  // no hero image behind them, so the header needs that solid background from the top.
+  const NO_HERO_ROUTES = ['/cart', '/privacy-policy', '/terms-conditions', '/shipping-policy', '/refund-policy'];
+  const noHero = NO_HERO_ROUTES.includes(pathname) || pathname.startsWith('/checkout');
 
   return (
     <header ref={headerRef} className={`site-header${scrolled || noHero ? ' is-scrolled' : ''}${mobileOpen ? ' nav-open' : ''}`}>

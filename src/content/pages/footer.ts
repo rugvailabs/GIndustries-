@@ -48,6 +48,15 @@ export const FOOTER_DEFAULTS: FooterContent = {
         { label: 'Hours: 9:00 AM – 7:00 PM', href: '' },
       ],
     },
+    {
+      heading: 'Legal',
+      links: [
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+        { label: 'Terms & Conditions', href: '/terms-conditions' },
+        { label: 'Shipping Policy', href: '/shipping-policy' },
+        { label: 'Refund & Cancellation Policy', href: '/refund-policy' },
+      ],
+    },
   ],
   copyrightText: 'G Industries. All rights reserved.',
   certsText: 'ISO 9001:2015 · GST Registered · Udyam/MSME Registered',
