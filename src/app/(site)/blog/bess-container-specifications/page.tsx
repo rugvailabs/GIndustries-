@@ -30,6 +30,22 @@ const FAQS = [
     q: 'Does G Industries manufacture BESS containers to custom specifications?',
     a: 'Yes — every BESS container G Industries builds is fabricated to the client’s structural, thermal, and electrical requirements, in both 10-ft and 20-ft formats. See BESS Solutions for current capability details.',
   },
+  {
+    q: 'What IP rating does a BESS container typically need?',
+    a: 'IP54 or higher is common for outdoor installations, protecting the internal electronics from dust and water ingress through gasketed panel seals and sealed cable-entry points. The exact rating required depends on the deployment environment and local site conditions.',
+  },
+  {
+    q: 'What site preparation does a BESS container need before installation?',
+    a: 'A level, load-rated foundation pad (concrete or compacted gravel), clearance on service-access sides for maintenance, ventilation clearance around the enclosure, and planned cable routing or conduit for grid interconnection — all best confirmed with the manufacturer before fabrication, not after delivery.',
+  },
+  {
+    q: 'How long is a BESS container expected to last in service?',
+    a: 'Well over a decade in typical deployments, which is why specification choices like corrosion-resistant coatings, durable door and panel hardware, and maintenance-friendly internal layout matter as much as the initial structural build.',
+  },
+  {
+    q: 'How does thermal runaway risk affect a BESS container\'s design?',
+    a: 'It directly shapes the enclosure spec — separation or barriers between battery racks to slow propagation between cells, detection systems sized to flag a developing event early, and ventilation or suppression provisions matched to the specific battery chemistry housed inside, rather than a generic fire-safety add-on applied after the structural design is finished.',
+  },
 ];
 
 const JSON_LD = {
@@ -119,6 +135,88 @@ export default function BessContainerSpecificationsPost() {
               (detection, suppression, and ventilation) appropriate to the energy density housed inside. None of
               this is optional: it is the difference between a BESS container and a standard shipping container with
               batteries bolted inside it.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Materials and finish</h2>
+            <p>
+              The enclosure shell is typically fabricated from steel or stainless steel sheet, chosen for strength
+              and weldability, with the chassis built from heavier structural steel sections sized to the loaded
+              weight. The finish applied over that steel matters as much as the steel itself over a multi-year
+              service life — a coating or paint system suited to the deployment environment (coastal sites need
+              higher corrosion resistance than an inland industrial yard, for instance) protects the structure
+              against the specific conditions it will actually sit in, rather than a generic finish applied
+              regardless of where the container ends up.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Ingress protection and electrical safety</h2>
+            <p>
+              A BESS enclosure typically needs to meet an IP (Ingress Protection) rating appropriate to its
+              deployment environment — IP54 or higher is common for outdoor installations, protecting the electronics
+              inside from dust and water intrusion through gasketed panel seals and cable-entry glands. On the
+              electrical side, the enclosure design has to account for proper grounding and bonding of all metal
+              components, isolation between high-voltage battery circuits and the structural chassis, and clearly
+              labeled disconnect points for maintenance and emergency response — details that matter as much to
+              safety compliance as the battery system itself.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Fire safety and thermal runaway</h2>
+            <p>
+              Lithium-based battery systems carry a known risk of thermal runaway — a failure where a damaged or
+              overheated cell triggers a self-sustaining chain reaction in neighboring cells. A BESS enclosure
+              specification generally needs to account for this directly: adequate separation or barriers between
+              battery racks to slow propagation, detection systems that can flag a developing thermal event before
+              it escalates, and ventilation or suppression provisions sized to the specific battery chemistry housed
+              inside. These aren\'t generic fire-safety add-ons; they\'re specified around the particular failure mode
+              of the battery system the enclosure is built to contain, which is part of why the battery integrator
+              and the container fabricator need to coordinate on the enclosure spec rather than treating it as an
+              empty box delivered separately.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Site integration requirements</h2>
+            <p>
+              A BESS container doesn\'t simply get placed on a site — it needs a prepared foundation pad (typically
+              a level concrete or compacted gravel base) rated for its fully loaded weight, adequate clearance on
+              service-access sides for battery rack maintenance and cable routing, and ventilation clearance so the
+              enclosure\'s cooling system isn\'t starved by nearby structures or other containers. Site layout also
+              has to account for fire-separation distances between adjacent containers in a multi-unit array, and
+              cable-trench or conduit routing for grid interconnection — all of which should be confirmed with the
+              container manufacturer and site engineer before fabrication begins, not worked out after delivery.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Electrical interface and grid interconnection</h2>
+            <p>
+              Beyond housing the battery racks themselves, the enclosure has to provide a clean, accessible interface
+              for the electrical systems that connect it to the wider installation — cable entry points sized and
+              sealed for the conductor gauges involved, clearly accessible junction and disconnect points for
+              commissioning and maintenance, and enough internal routing space that cabling isn\'t crammed in around
+              battery racks after the fact. For grid-tied deployments, this interface also needs to coordinate with
+              whatever inverter and switchgear equipment sits alongside the container, which is one more reason the
+              enclosure spec gets finalized in coordination with the broader system design rather than treated as an
+              independent, standalone box.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 style={{ marginTop: 'var(--space-5)', marginBottom: 'var(--space-2)' }}>Service life and maintenance access</h2>
+            <p>
+              A BESS container is generally expected to remain in service for well over a decade, which shapes
+              several specification choices beyond the initial build: corrosion-resistant coatings need to hold up
+              over that full service life, not just survive initial inspection; door and panel hardware needs to
+              remain serviceable after years of outdoor exposure; and the internal layout needs enough clearance for
+              a technician to physically access and replace individual battery racks or modules without disturbing
+              the rest of the installation. Specifying for day-one commissioning and specifying for a 15-plus-year
+              service life are different exercises, and the structural and material choices in the enclosure reflect
+              which one the project is actually planning for.
             </p>
           </Reveal>
 
