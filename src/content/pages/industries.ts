@@ -34,7 +34,7 @@ export const INDUSTRIES_DEFAULTS: IndustriesContent = {
   trusted: {
     eyebrow: 'Trusted Across Sectors',
     heading: '25+ organizations, one single-source partner',
-    copy: 'From railway PSUs and defence-linked enterprises to EV innovators and energy pioneers.',
+    copy: 'From railway PSUs and defence-linked enterprises to EV innovators and energy pioneers, 25+ organizations across six sectors rely on the same single-source process — design, simulation, fabrication, and finishing under one roof — rather than coordinating separate vendors for each stage of a project.',
   },
   faqs: [
     { q: 'Does G Industries manufacture components for the railway industry?', a: 'Yes. G Industries is a registered vendor executing railway tender orders, and has manufactured custom BESS containers for Medha Servo Drives — a project spanning railway, EV, and energy-storage work.' },
@@ -42,6 +42,9 @@ export const INDUSTRIES_DEFAULTS: IndustriesContent = {
     { q: 'Does G Industries build electronics enclosures and control consoles?', a: 'Yes. Modular enclosures and engineering consoles are fabricated and finished at G Industries’ Hyderabad facility, to the same dimensional and quality standards applied across all industrial work.' },
     { q: 'What switchgear and electrical panel fabrication services are available?', a: 'G Industries fabricates switchgear and electrical panels as a core part of its Unit 1 production lines, built to the same dimensional and quality standards applied across all industrial work.' },
     { q: 'Does G Industries manufacture for agri-tech or laboratory equipment applications?', a: 'Yes — G Industries fabricates structures for agricultural technology systems and custom enclosures and assemblies for laboratory equipment, both built to the same structural and dimensional standards as its heavier industrial work.' },
+    { q: 'How many sectors and organizations does G Industries currently serve?', a: 'G Industries serves 25+ organizations across six sectors — Railways, Electric Vehicles, Electronics, Agri-Tech, Laboratory Equipment, and Switchgear Systems — all through the same single-source Design → Simulate → Fabricate → Finish process regardless of industry.' },
+    { q: 'Does working across multiple industries affect the quality standards G Industries applies?', a: 'No — every project, from a railway BESS container to a laboratory enclosure, is built and inspected under the same ISO 9001:2015 Quality Management System. The application changes; the structural, dimensional, and quality standards behind it do not.' },
+    { q: 'Can G Industries take on a project in an industry not listed here?', a: 'The capabilities behind these six sectors — CAD design, structural simulation, heavy fabrication, and precision finishing — apply to most structural and enclosure fabrication needs. Share your project details through the Contact page and the team will confirm fit.' },
   ],
   ctaImage: { src: '/quality-images/file_000000005b9481fabfbaf36350a99db5 (1).png', alt: '' },
 };

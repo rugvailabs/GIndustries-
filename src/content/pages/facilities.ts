@@ -38,7 +38,7 @@ export const FACILITIES_DEFAULTS: FacilitiesContent = {
     eyebrow: 'Registered Facility',
     heading: 'A purpose-built home for precision manufacturing',
     para1: 'The registered plant sits on Sy. 710, Gandimaisamma Mandal, Dundigal, Hyderabad, Medchal Malkajgiri, Telangana — comprising Shed-2 and Shed-2A, with dedicated Fabrication & Welding, Stores, Office, QA / Final Inspection, and Dispatch areas.',
-    para2: 'Every area of the facility is organized around the single-source workflow — raw material intake, fabrication and welding, quality inspection, and dispatch — keeping design, fabrication, and finishing under one roof.',
+    para2: 'Every area of the facility is organized around the single-source workflow — raw material intake, fabrication and welding, quality inspection, and dispatch — keeping design, fabrication, and finishing under one roof. Utility infrastructure, including a dedicated compressed air treatment skid supporting the fabrication shop\'s pneumatic systems, runs continuously alongside production, so the equipment on the floor has the support systems it needs without downtime waiting on an external supplier.',
     sidebarStats: [
       { label: 'Founded', value: '2021' },
       { label: 'Workforce', value: '50+' },
@@ -63,6 +63,9 @@ export const FACILITIES_DEFAULTS: FacilitiesContent = {
     { q: 'What is each unit of the G Industries facility used for?', a: 'Unit 1 and Unit 2 house heavy structural fabrication and welding, and Unit 3 is purpose-built for BESS (Battery Energy Storage System) container manufacturing.' },
     { q: 'Is G Industries currently expanding its manufacturing capacity?', a: 'Yes. Unit 3 (BESS Container Manufacturing) is an active expansion project currently being built out alongside the established Unit 1 and Unit 2 fabrication shops, with 40,000 sft of additional land available for further growth.' },
     { q: 'Does the facility have a dedicated quality inspection area?', a: 'Yes — the registered plant layout includes a dedicated QA / Final Inspection area alongside Fabrication & Welding, Stores, Office, and Dispatch sections, all organized around a single-source production workflow.' },
+    { q: 'Where is the G Industries facility registered, and what does the plant layout include?', a: 'The registered plant sits on Sy. 710, Gandimaisamma Mandal, Dundigal, Hyderabad, Medchal Malkajgiri, Telangana, comprising Shed-2 and Shed-2A, with dedicated Fabrication & Welding, Stores, Office, QA / Final Inspection, and Dispatch areas.' },
+    { q: 'What utility infrastructure supports the fabrication shop?', a: 'A dedicated compressed air treatment skid supports the pneumatic systems used across the fabrication shop, running alongside production so equipment on the floor isn\'t waiting on an external supplier for compressed air.' },
+    { q: 'How large is the team operating at the G Industries facility?', a: 'G Industries operates with a 50+ strong workforce at its Hyderabad facility, founded in 2021 and certified to ISO 9001:2015.' },
   ],
   ctaImage: { src: '/quality-images/9ab78c05-093b-405e-9850-54976077abdf.jpg', alt: 'The G Industries team on the shop floor at the Hyderabad facility' },
 };

@@ -38,7 +38,7 @@ export const BESS_SOLUTIONS_DEFAULTS: BessSolutionsContent = {
   caption2: 'I-beam chassis, engineered for heavy structural loads',
   eyebrow: 'Custom-Engineered Container Ecosystems',
   heading: 'Built for thermal management and structural integrity',
-  copy: 'G Industries specializes in heavily optimized enclosure systems for Battery Energy Storage Systems (BESS) and severe-duty industrial applications — engineered for thermal management, structural integrity, and operational safety. BESS is one of the industries we serve, alongside Railways, EV, and Electronics.',
+  copy: 'G Industries specializes in heavily optimized enclosure systems for Battery Energy Storage Systems (BESS) and severe-duty industrial applications — engineered for thermal management, structural integrity, and operational safety. BESS is one of the industries we serve, alongside Railways, EV, and Electronics. A BESS container isn\'t a shipping container with batteries dropped inside — it\'s a structural and thermal engineering problem first, since the enclosure has to carry significant dead weight over years of continuous duty while managing the heat a battery bank generates under load. We treat every container as that kind of structural project from the first drawing, running the chassis and enclosure design through Finite Element Analysis before a single piece of steel is cut, so the structure is validated against real load cases rather than discovering weaknesses after fabrication has begun — the same Design → Simulate → Fabricate → Finish process used across every G Industries project, applied to whether the deployment calls for a compact 10-ft container or a full-scale 20-ft installation.',
   specs: [
     { tag: '10 ft', title: 'Compact BESS Containers', copy: 'Compact, high-performance energy storage enclosures.' },
     { tag: '20 ft', title: 'Full-Scale BESS Containers', copy: 'Full-scale industrial BESS infrastructure solutions.' },
@@ -55,7 +55,7 @@ export const BESS_SOLUTIONS_DEFAULTS: BessSolutionsContent = {
   trackRecord: {
     client: 'Medha Servo Drives',
     title: 'BESS Container, Railways & EV',
-    desc: 'Manufactured custom 10-foot and 20-foot BESS Containers for large-scale energy storage deployments.',
+    desc: 'Manufactured custom 10-foot and 20-foot BESS Containers for large-scale energy storage deployments — engineered chassis and enclosures carrying battery systems across Railways and EV applications, fabricated and inspected under the same ISO 9001:2015 Quality Management System as every other G Industries delivery.',
     image: { src: '/quality-images/file_00000000d7bc81f49164140fc69f24c1.png', alt: 'Steel I-beam chassis frame for a battery energy storage container' },
     caption: 'I-beam chassis, Unit 3',
   },
@@ -69,6 +69,9 @@ export const BESS_SOLUTIONS_DEFAULTS: BessSolutionsContent = {
     { q: 'What container sizes does G Industries manufacture for battery energy storage systems?', a: 'G Industries manufactures both 10-ft compact BESS containers for smaller, high-performance deployments and 20-ft full-scale BESS containers for large industrial energy-storage infrastructure.' },
     { q: 'What engineering factors go into a G Industries BESS container design?', a: 'Every BESS container is engineered around three priorities: structural integrity (steel I-beam chassis construction built for heavy, continuous loads), thermal management (enclosure design suited to battery heat demands), and operational safety (fabricated and inspected under the same ISO 9001:2015 Quality Management System as all other work).' },
     { q: 'Has G Industries delivered BESS containers for a real energy storage project?', a: 'Yes — G Industries manufactured custom 10-foot and 20-foot BESS containers for Medha Servo Drives, a project spanning large-scale energy storage, railways, and EV applications.' },
+    { q: 'What environmental and safety factors matter in a BESS container enclosure?', a: 'Battery energy storage enclosures are generally expected to manage ingress protection against dust and moisture, provide adequate ventilation and thermal pathways to prevent heat buildup, and carry structural loads safely over years of outdoor duty. G Industries designs the chassis and enclosure around these demands from the first drawing, validated through Finite Element Analysis before fabrication begins.' },
+    { q: 'Can G Industries build a BESS container to a custom size or specification?', a: 'Yes — beyond the standard 10-ft and 20-ft configurations, every BESS container is available as a tailored fabrication engagement. Share your capacity, footprint, and site requirements, and the team will scope a custom design through the same Design → Simulate → Fabricate → Finish process.' },
+    { q: 'Does G Industries manage the full BESS container project, from design to delivery?', a: 'Yes — as a single-source manufacturing partner, G Industries handles conceptual design, structural simulation, heavy fabrication, and finishing under one roof, so a BESS container project doesn\'t stall waiting on handoffs between separate vendors.' },
   ],
   ctaImage: { src: '/quality-images/file_000000005b9481fabfbaf36350a99db5 (1).png', alt: '' },
 };
