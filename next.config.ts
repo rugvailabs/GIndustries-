@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   // Self-hosted on a bare EC2 instance (no platform build step) - standalone output
   // traces only the node_modules the server actually needs into .next/standalone.
   output: "standalone",
+  // Output-file-tracing only follows JS require()s, so it can't see that sharp's
+  // native addon dynamically links libvips DLLs/SOs at runtime — without this,
+  // the standalone build ships the .node file but not its native dependencies,
+  // sharp fails to load, and next/image silently serves every image unoptimized
+  // at full original size (caught and swallowed by Next's own fallback-on-error).
+  outputFileTracingIncludes: {
+    "/*": ["node_modules/sharp/**/*", "node_modules/@img/**/*"],
+  },
   experimental: {
     // Default is 1MB; admin product-image uploads (phone photos) routinely exceed that.
     // Cap at 5MB — resolveImage() in shop-products/actions.ts rejects files above this too.
