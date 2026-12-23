@@ -43,7 +43,19 @@ export default async function ProductsPage() {
         position: i + 1,
         price: paiseToRupees(p.price_paise),
         priceCurrency: p.currency,
-        itemOffered: { '@type': 'Product', name: p.name, description: p.description, image: absoluteUrl(p.image_url) },
+        itemOffered: {
+          '@type': 'Product',
+          name: p.name,
+          description: p.description,
+          image: absoluteUrl(p.image_url),
+          offers: {
+            '@type': 'Offer',
+            url: absoluteUrl(`/products/${p.slug}`),
+            price: paiseToRupees(p.price_paise),
+            priceCurrency: p.currency,
+            availability: p.stock === null || p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          },
+        },
       })),
     },
   };
