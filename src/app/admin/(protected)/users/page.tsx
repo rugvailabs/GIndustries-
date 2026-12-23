@@ -3,6 +3,7 @@ import { listUsers } from '@/lib/users';
 import { addUser, toggleUserActive, adminResetPassword } from './actions';
 import PasswordInput from '@/components/admin/PasswordInput';
 import ConfirmSubmitButton from '@/components/admin/ConfirmSubmitButton';
+import AdminActionForm from '@/components/admin/AdminActionForm';
 
 export default async function AdminUsersPage() {
   const session = await auth();
@@ -15,7 +16,7 @@ export default async function AdminUsersPage() {
 
       <div className="admin-card">
         <h2 style={{ marginBottom: '0.8rem' }}>Add admin</h2>
-        <form action={addUser}>
+        <AdminActionForm action={addUser} successMessage="Admin added." resetOnSuccess>
           <div className="admin-field">
             <label htmlFor="email">Email</label>
             <input id="email" name="email" type="email" required />
@@ -26,7 +27,7 @@ export default async function AdminUsersPage() {
             <span className="hint">At least 8 characters. They should change it after first login.</span>
           </div>
           <button type="submit" className="admin-btn admin-btn-primary">Add admin</button>
-        </form>
+        </AdminActionForm>
       </div>
 
       <div className="admin-card">
@@ -50,19 +51,21 @@ export default async function AdminUsersPage() {
                 </td>
                 <td>{u.is_active ? 'Active' : 'Deactivated'}</td>
                 <td>
-                  <form action={adminResetPassword} style={{ display: 'flex', gap: '0.4rem' }}>
-                    <input type="hidden" name="id" value={u.id} />
-                    <PasswordInput name="password" placeholder="New password" minLength={8} required />
-                    <ConfirmSubmitButton
-                      className="admin-btn admin-btn-sm"
-                      confirmMessage={`Reset the password for ${u.email}? They'll need the new password to log in.`}
-                    >
-                      Reset
-                    </ConfirmSubmitButton>
-                  </form>
+                  <AdminActionForm action={adminResetPassword} successMessage="Password reset." resetOnSuccess compact>
+                    <div style={{ display: 'flex', gap: '0.4rem' }}>
+                      <input type="hidden" name="id" value={u.id} />
+                      <PasswordInput name="password" placeholder="New password" minLength={8} required />
+                      <ConfirmSubmitButton
+                        className="admin-btn admin-btn-sm"
+                        confirmMessage={`Reset the password for ${u.email}? They'll need the new password to log in.`}
+                      >
+                        Reset
+                      </ConfirmSubmitButton>
+                    </div>
+                  </AdminActionForm>
                 </td>
                 <td>
-                  <form action={toggleUserActive}>
+                  <AdminActionForm action={toggleUserActive} successMessage={u.is_active ? 'Deactivated.' : 'Reactivated.'} compact>
                     <input type="hidden" name="id" value={u.id} />
                     <input type="hidden" name="nextActive" value={(!u.is_active).toString()} />
                     <ConfirmSubmitButton
@@ -75,7 +78,7 @@ export default async function AdminUsersPage() {
                     >
                       {u.is_active ? 'Deactivate' : 'Reactivate'}
                     </ConfirmSubmitButton>
-                  </form>
+                  </AdminActionForm>
                 </td>
               </tr>
             ))}

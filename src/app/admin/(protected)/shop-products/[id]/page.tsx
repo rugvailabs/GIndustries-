@@ -3,6 +3,7 @@ import { getProductById } from '@/lib/shop/products';
 import { listMedia } from '@/lib/media';
 import { paiseToRupees } from '@/lib/shop/money';
 import { editProduct } from '../actions';
+import AdminActionForm from '@/components/admin/AdminActionForm';
 import ProductOptionsEditor from '@/components/admin/ProductOptionsEditor';
 import ProductGalleryEditor from '@/components/admin/ProductGalleryEditor';
 import ProductFeaturesEditor from '@/components/admin/ProductFeaturesEditor';
@@ -22,7 +23,7 @@ export default async function EditShopProductPage({ params }: { params: Promise<
       <p className="lede">{product.name}</p>
 
       <div className="admin-card">
-        <form action={editProduct}>
+        <AdminActionForm action={editProduct} successMessage="Product updated." redirectTo="/admin/shop-products">
           <input type="hidden" name="id" value={product.id} />
           <input type="hidden" name="current_image_url" value={product.image_url} />
           <div className="admin-field">
@@ -87,7 +88,7 @@ export default async function EditShopProductPage({ params }: { params: Promise<
           <ProductSpecsEditor initial={product.specifications} />
           <ProductBulkDiscountsEditor initial={product.bulk_discounts} />
           <button type="submit" className="admin-btn admin-btn-primary">Save changes</button>
-        </form>
+        </AdminActionForm>
       </div>
     </div>
   );

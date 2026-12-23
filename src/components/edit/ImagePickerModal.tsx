@@ -20,6 +20,7 @@ export default function ImagePickerModal({
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
     fetch('/api/admin/media')
@@ -54,7 +55,8 @@ export default function ImagePickerModal({
     setError(null);
     try {
       await onSave(draft);
-      onClose();
+      setJustSaved(true);
+      setTimeout(onClose, 600);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed');
     } finally {
@@ -67,6 +69,11 @@ export default function ImagePickerModal({
       <div className="edit-modal-panel" onClick={(e) => e.stopPropagation()}>
         <h3>Change image</h3>
         {error && <div className="admin-error">{error}</div>}
+        {justSaved && (
+          <div className="admin-card admin-save-toast" style={{ background: '#EAF7ED', borderColor: '#BFE6C8' }}>
+            Saved ✓
+          </div>
+        )}
         {draft.src && (
           // eslint-disable-next-line @next/next/no-img-element -- live preview of an arbitrary external URL being edited
           <img src={draft.src} alt={draft.alt} className="edit-modal-preview" />

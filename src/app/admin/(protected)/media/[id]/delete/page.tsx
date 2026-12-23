@@ -12,7 +12,7 @@ export default async function ConfirmDeleteMediaPage({ params }: { params: Promi
   async function confirmDelete() {
     'use server';
     await deleteMedia(mediaId);
-    redirect('/admin/media');
+    redirect('/admin/media?deleted=1');
   }
 
   return (

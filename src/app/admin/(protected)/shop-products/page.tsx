@@ -8,7 +8,7 @@ import ProductGalleryEditor from '@/components/admin/ProductGalleryEditor';
 import ProductFeaturesEditor from '@/components/admin/ProductFeaturesEditor';
 import ProductSpecsEditor from '@/components/admin/ProductSpecsEditor';
 import ProductBulkDiscountsEditor from '@/components/admin/ProductBulkDiscountsEditor';
-import ResettableActionForm from '@/components/admin/ResettableActionForm';
+import AdminActionForm from '@/components/admin/AdminActionForm';
 import ConfirmSubmitButton from '@/components/admin/ConfirmSubmitButton';
 
 export default async function ShopProductsPage() {
@@ -21,7 +21,11 @@ export default async function ShopProductsPage() {
 
       <div className="admin-card">
         <h2 style={{ marginBottom: '0.8rem' }}>Add product</h2>
-        <ResettableActionForm action={addProduct}>
+        <AdminActionForm
+          action={addProduct}
+          successMessage="Added — the form below has been cleared for the next product."
+          resetOnSuccess
+        >
           <div className="admin-field">
             <label htmlFor="name">Name</label>
             <input id="name" name="name" type="text" required />
@@ -81,7 +85,7 @@ export default async function ShopProductsPage() {
           <ProductSpecsEditor />
           <ProductBulkDiscountsEditor />
           <button type="submit" className="admin-btn admin-btn-primary">Add product</button>
-        </ResettableActionForm>
+        </AdminActionForm>
       </div>
 
       <div className="admin-card">
@@ -117,7 +121,7 @@ export default async function ShopProductsPage() {
                     <td>
                       <div className="admin-list-actions">
                         <Link href={`/admin/shop-products/${p.id}`} className="admin-btn admin-btn-sm">Edit</Link>
-                        <form action={toggleProductActive}>
+                        <AdminActionForm action={toggleProductActive} successMessage={p.active ? 'Hidden.' : 'Shown.'} compact>
                           <input type="hidden" name="id" value={p.id} />
                           <input type="hidden" name="nextActive" value={(!p.active).toString()} />
                           <ConfirmSubmitButton
@@ -126,8 +130,8 @@ export default async function ShopProductsPage() {
                           >
                             {p.active ? 'Hide' : 'Show'}
                           </ConfirmSubmitButton>
-                        </form>
-                        <form action={removeProduct}>
+                        </AdminActionForm>
+                        <AdminActionForm action={removeProduct} successMessage="Deleted." compact>
                           <input type="hidden" name="id" value={p.id} />
                           <ConfirmSubmitButton
                             className="admin-btn admin-btn-sm admin-btn-danger"
@@ -135,7 +139,7 @@ export default async function ShopProductsPage() {
                           >
                             Delete
                           </ConfirmSubmitButton>
-                        </form>
+                        </AdminActionForm>
                       </div>
                     </td>
                   </tr>

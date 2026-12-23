@@ -22,6 +22,7 @@ export default function EditableText({
   const [draft, setDraft] = useState(String(value));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
 
   if (!editing) {
     return <>{value}</>;
@@ -34,7 +35,11 @@ export default function EditableText({
       const newValue = numeric ? Number(draft) || 0 : draft;
       await patchField(slug, path, newValue);
       setValue(newValue);
-      setOpen(false);
+      setJustSaved(true);
+      setTimeout(() => {
+        setOpen(false);
+        setJustSaved(false);
+      }, 600);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed');
     } finally {
@@ -57,6 +62,7 @@ export default function EditableText({
       {open && (
         <span className="edit-popover" onClick={(e) => e.stopPropagation()}>
           {error && <span className="edit-popover-error">{error}</span>}
+          {justSaved && <span className="edit-popover-success">Saved ✓</span>}
           {multiline ? (
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus rows={4} />
           ) : (

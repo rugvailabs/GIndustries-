@@ -1,17 +1,24 @@
 import { listMedia } from '@/lib/media';
 import { uploadMedia } from './actions';
+import AdminActionForm from '@/components/admin/AdminActionForm';
 
-export default async function MediaLibraryPage() {
-  const items = await listMedia();
+export default async function MediaLibraryPage({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
+  const [items, { deleted }] = await Promise.all([listMedia(), searchParams]);
 
   return (
     <div>
       <h1>Media Library</h1>
       <p className="lede">Images uploaded here can be picked for any image field across the site.</p>
 
+      {deleted && (
+        <div className="admin-card admin-save-toast" style={{ background: '#EAF7ED', borderColor: '#BFE6C8' }}>
+          Deleted.
+        </div>
+      )}
+
       <div className="admin-card">
         <h2 style={{ marginBottom: '0.8rem' }}>Upload</h2>
-        <form action={uploadMedia}>
+        <AdminActionForm action={uploadMedia} successMessage="Uploaded." resetOnSuccess>
           <div className="admin-field">
             <label htmlFor="file">Image file</label>
             <input id="file" name="file" type="file" accept="image/*" required />
@@ -21,7 +28,7 @@ export default async function MediaLibraryPage() {
             <input id="alt" name="alt" type="text" placeholder="Describe the image for accessibility and SEO" />
           </div>
           <button type="submit" className="admin-btn admin-btn-primary">Upload</button>
-        </form>
+        </AdminActionForm>
       </div>
 
       <div className="admin-card">
