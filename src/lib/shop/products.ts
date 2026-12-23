@@ -42,6 +42,10 @@ export async function getProductById(id: number): Promise<ShopProduct | null> {
   return queryOne<ShopProduct>('SELECT * FROM shop_products WHERE id = $1', [id]);
 }
 
+export async function getProductBySlug(slug: string): Promise<ShopProduct | null> {
+  return queryOne<ShopProduct>('SELECT * FROM shop_products WHERE slug = $1 AND active = true', [slug]);
+}
+
 export async function getProductsByIds(ids: number[]): Promise<ShopProduct[]> {
   if (ids.length === 0) return [];
   return query<ShopProduct>('SELECT * FROM shop_products WHERE id = ANY($1::int[])', [ids]);

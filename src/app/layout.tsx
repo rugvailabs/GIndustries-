@@ -15,7 +15,7 @@ const dmSans = DM_Sans({
 });
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' });
 
-const HOME_TITLE = 'GIndustries';
+const HOME_TITLE = 'GIndustries — BESS Container & Precision Manufacturing, Hyderabad';
 const HOME_DESCRIPTION =
   'ISO 9001:2015 certified, single-source manufacturer in Hyderabad — fabrication, finishing and BESS container manufacturing for Railways, EV and Electronics.';
 

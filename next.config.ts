@@ -42,6 +42,28 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
+    // shortcut: 'unsafe-inline' on script-src/style-src, not nonce-based — this site
+    // is statically generated (output: standalone, prerendered pages), and Next.js
+    // nonces require dynamic rendering on every page. Upgrade to nonces (see
+    // middleware-based CSP in Next's docs) only if the site moves to dynamic rendering.
+    const isDev = process.env.NODE_ENV === "development";
+    const csp = [
+      "default-src 'self'",
+      // 'unsafe-eval' only in dev — React's dev-mode debugging (stack reconstruction)
+      // needs it; React never calls eval() in production.
+      `script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${isDev ? " 'unsafe-eval'" : ""}`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://res.cloudinary.com",
+      "font-src 'self' data:",
+      "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com",
+      "frame-src https://api.razorpay.com https://checkout.razorpay.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+      "upgrade-insecure-requests",
+    ].join("; ");
+
     return [
       {
         // Static marketing photos under /public/images — filenames are stable
@@ -49,6 +71,16 @@ const nextConfig: NextConfig = {
         source: "/images/:path*",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: csp },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
     ];
