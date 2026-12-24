@@ -37,7 +37,6 @@ export const FOOTER_DEFAULTS: FooterContent = {
         { label: 'BESS Solutions', href: '/bess-solutions' },
         { label: 'Clients', href: '/clients' },
         { label: 'Contact Us', href: '/contact' },
-        { label: 'LT Panels & Electrical Division', href: 'https://gindustries.net.in' },
       ],
     },
     {
