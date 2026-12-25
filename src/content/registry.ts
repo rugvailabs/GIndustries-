@@ -10,6 +10,7 @@ import { ENGINEERING_DESIGN_DEFAULTS, ENGINEERING_DESIGN_SCHEMA, ENGINEERING_DES
 import { MANUFACTURING_FABRICATION_DEFAULTS, MANUFACTURING_FABRICATION_SCHEMA, MANUFACTURING_FABRICATION_FIELDS } from './pages/manufacturing-fabrication';
 import { INDUSTRIES_DEFAULTS, INDUSTRIES_SCHEMA, INDUSTRIES_FIELDS } from './pages/industries';
 import { BESS_SOLUTIONS_DEFAULTS, BESS_SOLUTIONS_SCHEMA, BESS_SOLUTIONS_FIELDS } from './pages/bess-solutions';
+import { LT_PANELS_SWITCHGEAR_DEFAULTS, LT_PANELS_SWITCHGEAR_SCHEMA, LT_PANELS_SWITCHGEAR_FIELDS } from './pages/lt-panels-switchgear';
 import { PRODUCTS_DEFAULTS, PRODUCTS_SCHEMA, PRODUCTS_FIELDS } from './pages/products';
 import { PROJECTS_DEFAULTS, PROJECTS_SCHEMA, PROJECTS_FIELDS } from './pages/projects';
 import { CLIENTS_DEFAULTS, CLIENTS_SCHEMA, CLIENTS_FIELDS } from './pages/clients';
@@ -99,6 +100,11 @@ export const CONTENT_REGISTRY: ContentRegistryEntry[] = [
     slug: 'bess-solutions', label: 'BESS Solutions', group: 'page',
     defaults: BESS_SOLUTIONS_DEFAULTS, fields: BESS_SOLUTIONS_FIELDS, schema: BESS_SOLUTIONS_SCHEMA,
     revalidatePaths: ['/bess-solutions'],
+  }),
+  defineContentEntry({
+    slug: 'lt-panels-switchgear', label: 'LT Panels & Switchgear', group: 'page',
+    defaults: LT_PANELS_SWITCHGEAR_DEFAULTS, fields: LT_PANELS_SWITCHGEAR_FIELDS, schema: LT_PANELS_SWITCHGEAR_SCHEMA,
+    revalidatePaths: ['/lt-panels-switchgear'],
   }),
   defineContentEntry({
     slug: 'products', label: 'Shop / Products', group: 'page',

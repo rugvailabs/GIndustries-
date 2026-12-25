@@ -35,6 +35,7 @@ export const FOOTER_DEFAULTS: FooterContent = {
       links: [
         { label: 'Industries We Serve', href: '/industries' },
         { label: 'BESS Solutions', href: '/bess-solutions' },
+        { label: 'LT Panels & Switchgear', href: '/lt-panels-switchgear' },
         { label: 'Clients', href: '/clients' },
         { label: 'Contact Us', href: '/contact' },
       ],
