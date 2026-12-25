@@ -39,6 +39,7 @@ export const HEADER_DEFAULTS: HeaderContent = {
         { label: 'Industries We Serve', href: '/industries' },
         { label: 'BESS Solutions', href: '/bess-solutions' },
         { label: 'LT Panels & Switchgear', href: '/lt-panels-switchgear' },
+        { label: 'EV Charger Manufacturing', href: '/ev-charger-manufacturing' },
       ],
     },
     { label: 'Shop', href: '/products', children: [] },

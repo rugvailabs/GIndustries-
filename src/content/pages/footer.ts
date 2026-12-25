@@ -36,6 +36,7 @@ export const FOOTER_DEFAULTS: FooterContent = {
         { label: 'Industries We Serve', href: '/industries' },
         { label: 'BESS Solutions', href: '/bess-solutions' },
         { label: 'LT Panels & Switchgear', href: '/lt-panels-switchgear' },
+        { label: 'EV Charger Manufacturing', href: '/ev-charger-manufacturing' },
         { label: 'Clients', href: '/clients' },
         { label: 'Contact Us', href: '/contact' },
       ],

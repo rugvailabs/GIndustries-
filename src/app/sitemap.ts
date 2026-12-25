@@ -12,6 +12,7 @@ const ROUTES = [
   '/industries',
   '/bess-solutions',
   '/lt-panels-switchgear',
+  '/ev-charger-manufacturing',
   '/products',
   '/facilities',
   '/machinery',

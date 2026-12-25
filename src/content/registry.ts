@@ -11,6 +11,7 @@ import { MANUFACTURING_FABRICATION_DEFAULTS, MANUFACTURING_FABRICATION_SCHEMA, M
 import { INDUSTRIES_DEFAULTS, INDUSTRIES_SCHEMA, INDUSTRIES_FIELDS } from './pages/industries';
 import { BESS_SOLUTIONS_DEFAULTS, BESS_SOLUTIONS_SCHEMA, BESS_SOLUTIONS_FIELDS } from './pages/bess-solutions';
 import { LT_PANELS_SWITCHGEAR_DEFAULTS, LT_PANELS_SWITCHGEAR_SCHEMA, LT_PANELS_SWITCHGEAR_FIELDS } from './pages/lt-panels-switchgear';
+import { EV_CHARGER_MANUFACTURING_DEFAULTS, EV_CHARGER_MANUFACTURING_SCHEMA, EV_CHARGER_MANUFACTURING_FIELDS } from './pages/ev-charger-manufacturing';
 import { PRODUCTS_DEFAULTS, PRODUCTS_SCHEMA, PRODUCTS_FIELDS } from './pages/products';
 import { PROJECTS_DEFAULTS, PROJECTS_SCHEMA, PROJECTS_FIELDS } from './pages/projects';
 import { CLIENTS_DEFAULTS, CLIENTS_SCHEMA, CLIENTS_FIELDS } from './pages/clients';
@@ -105,6 +106,11 @@ export const CONTENT_REGISTRY: ContentRegistryEntry[] = [
     slug: 'lt-panels-switchgear', label: 'LT Panels & Switchgear', group: 'page',
     defaults: LT_PANELS_SWITCHGEAR_DEFAULTS, fields: LT_PANELS_SWITCHGEAR_FIELDS, schema: LT_PANELS_SWITCHGEAR_SCHEMA,
     revalidatePaths: ['/lt-panels-switchgear'],
+  }),
+  defineContentEntry({
+    slug: 'ev-charger-manufacturing', label: 'EV Charger Manufacturing', group: 'page',
+    defaults: EV_CHARGER_MANUFACTURING_DEFAULTS, fields: EV_CHARGER_MANUFACTURING_FIELDS, schema: EV_CHARGER_MANUFACTURING_SCHEMA,
+    revalidatePaths: ['/ev-charger-manufacturing'],
   }),
   defineContentEntry({
     slug: 'products', label: 'Shop / Products', group: 'page',
