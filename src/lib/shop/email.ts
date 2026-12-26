@@ -11,6 +11,11 @@ function escapeHtml(value: string) {
     .replace(/'/g, '&#39;');
 }
 
+const ADMIN_ORDER_EMAILS = (process.env.ADMIN_ORDER_EMAILS || 'mvskiran@gindustries.co.in,gindustries.md@gmail.com')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 export async function sendOrderConfirmationEmail(order: ShopOrder, items: ShopOrderItem[]): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -67,6 +72,7 @@ export async function sendOrderConfirmationEmail(order: ShopOrder, items: ShopOr
     const { error } = await resend.emails.send({
       from: fromAddress,
       to: [order.email],
+      bcc: ADMIN_ORDER_EMAILS,
       subject: `Order confirmed — ${order.order_number}`,
       html,
       text,

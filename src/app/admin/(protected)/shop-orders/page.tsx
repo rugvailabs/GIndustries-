@@ -1,10 +1,11 @@
-import { listOrders } from '@/lib/shop/orders';
+import { listOrders, getOrderItems } from '@/lib/shop/orders';
 import { formatPaise } from '@/lib/shop/money';
 
 const STATUS_LABEL: Record<string, string> = { pending: 'Pending', paid: 'Paid', failed: 'Failed' };
 
 export default async function ShopOrdersPage() {
   const orders = await listOrders();
+  const itemsByOrder = await Promise.all(orders.map((o) => getOrderItems(o.id)));
 
   return (
     <div>
@@ -22,6 +23,8 @@ export default async function ShopOrdersPage() {
                   <th>Order #</th>
                   <th>Customer</th>
                   <th>Contact</th>
+                  <th>Shipping address</th>
+                  <th>Items</th>
                   <th>Total</th>
                   <th>Status</th>
                   <th>Notifications</th>
@@ -29,7 +32,7 @@ export default async function ShopOrdersPage() {
                 </tr>
               </thead>
               <tbody>
-                {orders.map((o) => (
+                {orders.map((o, i) => (
                   <tr key={o.id}>
                     <td>{o.order_number}</td>
                     <td>{o.customer_name}</td>
@@ -37,6 +40,18 @@ export default async function ShopOrdersPage() {
                       {o.email}
                       <br />
                       {o.phone}
+                    </td>
+                    <td>
+                      {[o.address_line1, o.address_line2, o.city, o.state, o.postal_code, o.country]
+                        .filter(Boolean)
+                        .join(', ')}
+                    </td>
+                    <td>
+                      {itemsByOrder[i].map((item) => (
+                        <div key={item.id}>
+                          {item.name} × {item.quantity}
+                        </div>
+                      ))}
                     </td>
                     <td>{formatPaise(o.total_paise, o.currency)}</td>
                     <td>{STATUS_LABEL[o.status] ?? o.status}</td>

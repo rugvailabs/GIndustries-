@@ -48,12 +48,22 @@ export async function POST(request: Request) {
     if (item.product_id) await decrementStock(item.product_id, item.quantity);
   }
 
+  const address = [order.address_line1, order.address_line2, order.city, order.state, order.postal_code, order.country]
+    .filter(Boolean)
+    .join(', ');
+  const itemsSummary = items.map((item) => `${item.name} x${item.quantity}`).join(', ');
+  const adminWhatsappNumber = process.env.ADMIN_WHATSAPP_NUMBER || '918977650585';
+
   const paidOrder = { ...order, status: 'paid' as const };
   const [emailOk, whatsappOk] = await Promise.all([
     sendOrderConfirmationEmail(paidOrder, items),
     sendWhatsAppMessage(
       order.phone,
       `Hi ${order.customer_name}, your G Industries order ${order.order_number} is confirmed. Total: ${formatPaise(order.total_paise, order.currency)}. We'll be in touch with shipping details.`,
+    ),
+    sendWhatsAppMessage(
+      adminWhatsappNumber,
+      `New order ${order.order_number} — ${order.customer_name} (${order.phone}). Items: ${itemsSummary}. Total: ${formatPaise(order.total_paise, order.currency)}. Ship to: ${address}`,
     ),
   ]);
   await markNotificationsSent(order.id, { email: emailOk, whatsapp: whatsappOk });
