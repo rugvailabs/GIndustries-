@@ -878,7 +878,7 @@ section { position: relative; }
 .admin-sidebar-footer { margin-top: auto; font-size: 0.82rem; color: rgba(255,255,255,0.55); display: flex; flex-direction: column; gap: 0.5rem; }
 .admin-sidebar-footer button { color: rgba(255,255,255,0.85); text-decoration: underline; background: none; border: none; cursor: pointer; padding: 0; font-size: 0.82rem; text-align: left; }
 
-.admin-main { padding: var(--space-5) var(--space-6); max-width: 960px; }
+.admin-main { padding: var(--space-5) var(--space-6); max-width: 1400px; }
 .admin-main h1 { font-family: var(--font-display); font-size: 1.7rem; color: var(--navy-950); margin-bottom: var(--space-1); }
 .admin-main p.lede { color: var(--ink-soft); margin-bottom: var(--space-4); }
 .admin-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); }
