@@ -35,6 +35,12 @@ export type ShopOrderItem = {
   selected_options: Record<string, string>;
 };
 
+export function describeOrderItem(item: Pick<ShopOrderItem, 'name' | 'quantity' | 'selected_options'>): string {
+  const options = Object.entries(item.selected_options ?? {});
+  const optionsSuffix = options.length > 0 ? ` (${options.map(([k, v]) => `${k}: ${v}`).join(', ')})` : '';
+  return `${item.name}${optionsSuffix} x${item.quantity}`;
+}
+
 export type OrderAddress = {
   customerName: string;
   email: string;

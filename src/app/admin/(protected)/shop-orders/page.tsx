@@ -1,4 +1,4 @@
-import { listOrders, getOrderItems } from '@/lib/shop/orders';
+import { listOrders, getOrderItems, describeOrderItem } from '@/lib/shop/orders';
 import { formatPaise } from '@/lib/shop/money';
 
 const STATUS_LABEL: Record<string, string> = { pending: 'Pending', paid: 'Paid', failed: 'Failed' };
@@ -48,9 +48,7 @@ export default async function ShopOrdersPage() {
                     </td>
                     <td>
                       {itemsByOrder[i].map((item) => (
-                        <div key={item.id}>
-                          {item.name} × {item.quantity}
-                        </div>
+                        <div key={item.id}>{describeOrderItem(item)}</div>
                       ))}
                     </td>
                     <td>{formatPaise(o.total_paise, o.currency)}</td>

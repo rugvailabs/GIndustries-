@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 import { formatPaise } from './money';
-import type { ShopOrder, ShopOrderItem } from './orders';
+import { describeOrderItem, type ShopOrder, type ShopOrderItem } from './orders';
 
 function escapeHtml(value: string) {
   return value
@@ -56,11 +56,7 @@ export async function sendOrderConfirmationEmail(order: ShopOrder, items: ShopOr
     `Order confirmed — ${order.order_number}`,
     `Thanks for your order, ${order.customer_name}.`,
     '',
-    ...items.map((item) => {
-      const options = Object.entries(item.selected_options ?? {});
-      const optionsSuffix = options.length > 0 ? ` (${options.map(([k, v]) => `${k}: ${v}`).join(', ')})` : '';
-      return `${item.name}${optionsSuffix} x ${item.quantity} — ${formatPaise(item.price_paise * item.quantity, order.currency)}`;
-    }),
+    ...items.map((item) => `${describeOrderItem(item)} — ${formatPaise(item.price_paise * item.quantity, order.currency)}`),
     '',
     `Total: ${formatPaise(order.total_paise, order.currency)}`,
     '',

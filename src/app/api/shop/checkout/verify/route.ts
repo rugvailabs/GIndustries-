@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { verifyCheckoutSignature } from '@/lib/shop/razorpay';
-import { getOrderById, getOrderItems, markOrderPaid, markOrderFailed, markNotificationsSent } from '@/lib/shop/orders';
+import { getOrderById, getOrderItems, markOrderPaid, markOrderFailed, markNotificationsSent, describeOrderItem } from '@/lib/shop/orders';
 import { decrementStock } from '@/lib/shop/products';
 import { sendOrderConfirmationEmail } from '@/lib/shop/email';
 import { sendWhatsAppMessage } from '@/lib/shop/whatsapp';
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   const address = [order.address_line1, order.address_line2, order.city, order.state, order.postal_code, order.country]
     .filter(Boolean)
     .join(', ');
-  const itemsSummary = items.map((item) => `${item.name} x${item.quantity}`).join(', ');
+  const itemsSummary = items.map(describeOrderItem).join(', ');
   const adminWhatsappNumber = process.env.ADMIN_WHATSAPP_NUMBER || '918977650585';
 
   const paidOrder = { ...order, status: 'paid' as const };
