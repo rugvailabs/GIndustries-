@@ -1,16 +1,16 @@
-import { listOrders, getOrderItems, describeOrderItem } from '@/lib/shop/orders';
+import Link from 'next/link';
+import { listOrders } from '@/lib/shop/orders';
 import { formatPaise } from '@/lib/shop/money';
 
 const STATUS_LABEL: Record<string, string> = { pending: 'Pending', paid: 'Paid', failed: 'Failed' };
 
 export default async function ShopOrdersPage() {
   const orders = await listOrders();
-  const itemsByOrder = await Promise.all(orders.map((o) => getOrderItems(o.id)));
 
   return (
     <div>
       <h1>Shop Orders</h1>
-      <p className="lede">Orders placed through the Shop checkout, most recent first.</p>
+      <p className="lede">Orders placed through the Shop checkout, most recent first. Click an order for full details.</p>
 
       <div className="admin-card">
         {orders.length === 0 ? (
@@ -23,16 +23,15 @@ export default async function ShopOrdersPage() {
                   <th>Order #</th>
                   <th>Customer</th>
                   <th>Contact</th>
-                  <th>Shipping address</th>
-                  <th>Items</th>
                   <th>Total</th>
                   <th>Status</th>
                   <th>Notifications</th>
                   <th>Placed</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
-                {orders.map((o, i) => (
+                {orders.map((o) => (
                   <tr key={o.id}>
                     <td>{o.order_number}</td>
                     <td>{o.customer_name}</td>
@@ -40,16 +39,6 @@ export default async function ShopOrdersPage() {
                       {o.email}
                       <br />
                       {o.phone}
-                    </td>
-                    <td>
-                      {[o.address_line1, o.address_line2, o.city, o.state, o.postal_code, o.country]
-                        .filter(Boolean)
-                        .join(', ')}
-                    </td>
-                    <td>
-                      {itemsByOrder[i].map((item) => (
-                        <div key={item.id}>{describeOrderItem(item)}</div>
-                      ))}
                     </td>
                     <td>{formatPaise(o.total_paise, o.currency)}</td>
                     <td>{STATUS_LABEL[o.status] ?? o.status}</td>
@@ -59,6 +48,9 @@ export default async function ShopOrdersPage() {
                       {o.whatsapp_sent ? 'WhatsApp ✓' : 'WhatsApp —'}
                     </td>
                     <td>{new Date(o.created_at).toLocaleString('en-IN')}</td>
+                    <td>
+                      <Link href={`/admin/shop-orders/${o.id}`} className="admin-btn admin-btn-sm">View</Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
