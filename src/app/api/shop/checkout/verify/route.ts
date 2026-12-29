@@ -3,7 +3,7 @@ import { verifyCheckoutSignature } from '@/lib/shop/razorpay';
 import { getOrderById, getOrderItems, markOrderPaid, markOrderFailed, markNotificationsSent, describeOrderItem } from '@/lib/shop/orders';
 import { decrementStock } from '@/lib/shop/products';
 import { sendOrderConfirmationEmail } from '@/lib/shop/email';
-import { sendWhatsAppMessage } from '@/lib/shop/whatsapp';
+import { sendWhatsAppMessage, sendWhatsAppTemplateMessage } from '@/lib/shop/whatsapp';
 import { formatPaise } from '@/lib/shop/money';
 
 export const runtime = 'nodejs';
@@ -55,12 +55,21 @@ export async function POST(request: Request) {
   const adminWhatsappNumber = process.env.ADMIN_WHATSAPP_NUMBER || '918977650585';
 
   const paidOrder = { ...order, status: 'paid' as const };
+  const orderTotal = formatPaise(order.total_paise, order.currency);
+  const templateName = process.env.WHATSAPP_ORDER_TEMPLATE_NAME;
+  const customerWhatsapp = templateName
+    ? sendWhatsAppTemplateMessage(order.phone, templateName, process.env.WHATSAPP_ORDER_TEMPLATE_LANG || 'en', [
+        order.customer_name,
+        order.order_number,
+        orderTotal,
+      ])
+    : sendWhatsAppMessage(
+        order.phone,
+        `Hi ${order.customer_name}, your G Industries order ${order.order_number} is confirmed. Total: ${orderTotal}. We'll be in touch with shipping details.`,
+      );
   const [emailOk, whatsappOk] = await Promise.all([
     sendOrderConfirmationEmail(paidOrder, items),
-    sendWhatsAppMessage(
-      order.phone,
-      `Hi ${order.customer_name}, your G Industries order ${order.order_number} is confirmed. Total: ${formatPaise(order.total_paise, order.currency)}. We'll be in touch with shipping details.`,
-    ),
+    customerWhatsapp,
     sendWhatsAppMessage(
       adminWhatsappNumber,
       `New order ${order.order_number} — ${order.customer_name} (${order.phone}). Items: ${itemsSummary}. Total: ${formatPaise(order.total_paise, order.currency)}. Ship to: ${address}`,
